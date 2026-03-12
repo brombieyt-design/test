@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boka tid – Mr D Hair Tyresö</title>
+  <meta name="description" content="Boka din tid hos Mr D Hair i Tyresö. Välj tjänst, stylist och tid." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #c9a227;
+      --gold-light: #e0b830;
+      --gold-dim: rgba(201,162,39,0.10);
+      --bg:  #090909;
+      --bg2: #101010;
+      --bg3: #161616;
+      --bg4: #1c1c1c;
+      --border: #1e1e1e;
+      --border2: #2a2a2a;
+      --text: #ede3d4;
+      --muted: #6e6456;
+      --muted2: #9a8a76;
+      --green: #4caf7d;
+      --red: #e05252;
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Inter',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+
+    /* ── TOP NAV ── */
+    .book-nav {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:1.1rem 2.5rem;
+      border-bottom:1px solid var(--border);
+      background:rgba(9,9,9,0.96);
+      position:sticky;
+      top:0;
+      z-index:100;
+      backdrop-filter:blur(12px);
+    }
+    .book-nav-logo {
+      font-family:'Playfair Display',serif;
+      font-size:1.2rem;
+      font-weight:900;
+      color:#fff;
+      text-decoration:none;
+      letter-spacing:2px;
+      text-transform:uppercase;
+    }
+    .book-nav-logo em { color:var(--gold); font-style:italic; }
+    .book-nav-back {
+      font-size:0.72rem;
+      letter-spacing:1.5px;
+      text-transform:uppercase;
+      color:var(--muted2);
+      text-decoration:none;
+      display:flex;
+      align-items:center;
+      gap:0.4rem;
+      transition:color 0.2s;
+    }
+    .book-nav-back:hover { color:var(--gold); }
+    .book-nav-info { font-size:0.72rem; color:var(--muted); letter-spacing:1px; }
+
+    /* ── LAYOUT ── */
+    .book-layout {
+      display:grid;
+      grid-template-columns:1fr 340px;
+      gap:0;
+      max-width:1100px;
+      margin:0 auto;
+      min-height:calc(100vh - 62px);
+    }
+
+    /* ── LEFT PANEL ── */
+    .book-main {
+      padding:2.5rem 3rem 4rem;
+      border-right:1px solid var(--border);
+    }
+
+    /* ── PROGRESS ── */
+    .progress-bar {
+      display:flex;
+      align-items:center;
+      gap:0;
+      margin-bottom:2.8rem;
+    }
+    .progress-step {
+      display:flex;
+      align-items:center;
+      gap:0.6rem;
+      position:relative;
+    }
+    .progress-step + .progress-step::before {
+      content:'';
+      width:2.5rem;
+      height:1px;
+      background:var(--border2);
+      margin:0 0.3rem;
+    }
+    .step-num {
+      width:28px; height:28px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:0.72rem;
+      font-weight:700;
+      border:1.5px solid var(--border2);
+      color:var(--muted);
+      transition:all 0.3s;
+      flex-shrink:0;
+    }
+    .step-num.done { background:var(--gold); border-color:var(--gold); color:#000; }
+    .step-num.active { border-color:var(--gold); color:var(--gold); }
+    .step-label {
+      font-size:0.68rem;
+      letter-spacing:1.5px;
+      text-transform:uppercase;
+      color:var(--muted);
+      font-weight:500;
+      white-space:nowrap;
+      transition:color 0.3s;
+    }
+    .step-label.active { color:#fff; }
+    .step-label.done { color:var(--gold); }
+
+    /* ── STEP PANELS ── */
+    .step-panel { display:none; animation:fadeIn 0.3s ease; }
+    .step-panel.active { display:block; }
+    @keyframes fadeIn { from { opacity:0; transform:translateX(12px); } to { opacity:1; transform:none; } }
+
+    .step-heading {
+      font-family:'Playfair Display',serif;
+      font-size:1.8rem;
+      font-weight:700;
+      color:#fff;
+      margin-bottom:0.4rem;
+    }
+    .step-heading em { color:var(--gold); font-style:italic; }
+    .step-sub { font-size:0.85rem; color:var(--muted2); margin-bottom:2rem; line-height:1.6; }
+
+    /* ── CATEGORY TABS ── */
+    .cat-tabs {
+      display:flex;
+      gap:1px;
+      margin-bottom:1.5rem;
+      background:var(--border);
+      border:1px solid var(--border);
+      width:fit-content;
+    }
+    .cat-tab {
+      padding:0.6rem 1.6rem;
+      font-size:0.7rem;
+      letter-spacing:2px;
+      text-transform:uppercase;
+      font-weight:600;
+      cursor:pointer;
+      background:var(--bg3);
+      color:var(--muted2);
+      border:none;
+      font-family:'Inter',sans-serif;
+      transition:background 0.2s, color 0.2s;
+    }
+    .cat-tab.active { background:var(--gold); color:#000; }
+    .cat-tab:not(.active):hover { background:var(--bg4); color:#fff; }
+
+    /* ── SERVICE LIST ── */
+    .service-list { display:flex; flex-direction:column; gap:1px; background:var(--border); border:1px solid var(--border); }
+    .svc-row {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:1.2rem 1.4rem;
+      background:var(--bg3);
+      cursor:pointer;
+      transition:background 0.2s;
+      gap:1rem;
+    }
+    .svc-row:hover { background:var(--bg4); }
+    .svc-row.selected { background:var(--gold-dim); border-left:3px solid var(--gold); }
+    .svc-row-left { display:flex; align-items:center; gap:1rem; }
+    .svc-row-icon {
+      width:42px; height:42px;
+      border-radius:4px;
+      background:var(--bg4);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:1.2rem;
+      flex-shrink:0;
+      border:1px solid var(--border2);
+    }
+    .svc-row-name { font-size:0.9rem; font-weight:500; color:#fff; margin-bottom:0.2rem; }
+    .svc-row-dur { font-size:0.72rem; color:var(--muted2); }
+    .svc-row-right { display:flex; align-items:center; gap:1rem; flex-shrink:0; }
+    .svc-row-price { font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--gold); font-weight:700; }
+    .svc-row-pick {
+      width:22px; height:22px;
+      border-radius:50%;
+      border:2px solid var(--border2);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-shrink:0;
+      transition:all 0.2s;
+    }
+    .svc-row.selected .svc-row-pick { background:var(--gold); border-color:var(--gold); }
+    .svc-row.selected .svc-row-pick::after { content:'✓'; font-size:0.65rem; color:#000; font-weight:900; }
+
+    /* ── STYLIST GRID ── */
+    .stylist-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+      gap:1px;
+      background:var(--border);
+      border:1px solid var(--border);
+    }
+    .stylist-card {
+      background:var(--bg3);
+      padding:1.6rem 1rem;
+      text-align:center;
+      cursor:pointer;
+      transition:background 0.2s;
+      position:relative;
+    }
+    .stylist-card:hover { background:var(--bg4); }
+    .stylist-card.selected { background:var(--gold-dim); }
+    .stylist-card.selected::before {
+      content:'✓';
+      position:absolute;
+      top:0.5rem; right:0.6rem;
+      font-size:0.65rem;
+      font-weight:900;
+      color:var(--gold);
+      background:var(--gold-dim);
+      border:1px solid var(--gold);
+      width:18px; height:18px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      line-height:18px;
+    }
+    .sty-avatar {
+      width:62px; height:62px;
+      border-radius:50%;
+      background:var(--bg4);
+      margin:0 auto 0.9rem;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:1.5rem;
+      border:2px solid var(--border2);
+      transition:border-color 0.2s;
+    }
+    .stylist-card.selected .sty-avatar,
+    .stylist-card:hover .sty-avatar { border-color:var(--gold); }
+    .sty-name { font-size:0.85rem; font-weight:600; color:#fff; margin-bottom:0.15rem; }
+    .sty-role { font-size:0.62rem; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); margin-bottom:0.5rem; }
+    .sty-rating { font-size:0.72rem; color:var(--muted2); }
+    .sty-rating em { color:var(--gold); font-style:normal; }
+    .any-stylist {
+      background:var(--bg3);
+      border:1px dashed var(--border2);
+      padding:1.2rem 1.4rem;
+      display:flex;
+      align-items:center;
+      gap:1rem;
+      cursor:pointer;
+      margin-bottom:1px;
+      transition:background 0.2s;
+    }
+    .any-stylist:hover { background:var(--bg4); }
+    .any-stylist.selected { background:var(--gold-dim); border-color:var(--gold); }
+    .any-icon { font-size:1.3rem; width:42px; height:42px; display:flex; align-items:center; justify-content:center; border:1px solid var(--border2); border-radius:4px; flex-shrink:0; }
+    .any-text .t1 { font-size:0.88rem; font-weight:500; color:#fff; }
+    .any-text .t2 { font-size:0.72rem; color:var(--muted2); }
+
+    /* ── CALENDAR ── */
+    .cal-nav {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:1rem;
+    }
+    .cal-nav h3 { font-family:'Playfair Display',serif; font-size:1.15rem; color:#fff; text-transform:capitalize; }
+    .cal-arrow {
+      width:32px; height:32px;
+      background:var(--bg3);
+      border:1px solid var(--border2);
+      color:var(--muted2);
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:0.9rem;
+      transition:background 0.2s, color 0.2s;
+    }
+    .cal-arrow:hover { background:var(--bg4); color:#fff; }
+    .cal-arrow:disabled { opacity:0.3; cursor:default; }
+    .cal-grid {
+      display:grid;
+      grid-template-columns:repeat(7,1fr);
+      gap:4px;
+      margin-bottom:2rem;
+    }
+    .cal-day-header {
+      text-align:center;
+      font-size:0.62rem;
+      letter-spacing:1.5px;
+      text-transform:uppercase;
+      color:var(--muted);
+      padding:0.4rem 0;
+      font-weight:600;
+    }
+    .cal-day {
+      aspect-ratio:1;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:0.82rem;
+      border-radius:2px;
+      cursor:pointer;
+      border:1px solid transparent;
+      transition:all 0.15s;
+      font-weight:400;
+    }
+    .cal-day:hover:not(.empty):not(.past):not(.closed) { background:var(--bg4); border-color:var(--border2); }
+    .cal-day.past { color:var(--muted); cursor:default; }
+    .cal-day.closed { color:var(--muted); cursor:default; opacity:0.4; }
+    .cal-day.empty { cursor:default; }
+    .cal-day.selected { background:var(--gold); color:#000; font-weight:700; border-color:var(--gold); }
+    .cal-day.today:not(.selected) { border-color:var(--gold); color:var(--gold); }
+
+    /* ── TIME SLOTS ── */
+    .time-label { font-size:0.72rem; letter-spacing:2px; text-transform:uppercase; color:var(--muted); font-weight:600; margin-bottom:0.8rem; }
+    .slots-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(80px,1fr));
+      gap:6px;
+      margin-bottom:2rem;
+    }
+    .slot {
+      padding:0.55rem 0.4rem;
+      text-align:center;
+      font-size:0.8rem;
+      border:1px solid var(--border2);
+      background:var(--bg3);
+      cursor:pointer;
+      transition:all 0.15s;
+      color:var(--text);
+      font-weight:500;
+    }
+    .slot:hover:not(.taken) { background:var(--bg4); border-color:var(--gold); color:var(--gold); }
+    .slot.selected { background:var(--gold); border-color:var(--gold); color:#000; font-weight:700; }
+    .slot.taken { background:var(--bg2); color:var(--muted); cursor:not-allowed; border-color:var(--border); text-decoration:line-through; }
+    .no-date-msg { font-size:0.85rem; color:var(--muted2); padding:1.5rem 0; }
+
+    /* ── FORM ── */
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem 1.5rem; }
+    .form-field { display:flex; flex-direction:column; gap:0.4rem; }
+    .form-field.full { grid-column:1/-1; }
+    .form-field label { font-size:0.68rem; letter-spacing:2px; text-transform:uppercase; color:var(--gold); font-weight:600; }
+    .form-field input,
+    .form-field textarea,
+    .form-field select {
+      background:var(--bg3);
+      border:1px solid var(--border2);
+      color:var(--text);
+      padding:0.75rem 1rem;
+      font-size:0.88rem;
+      font-family:'Inter',sans-serif;
+      outline:none;
+      transition:border-color 0.2s;
+    }
+    .form-field input:focus,
+    .form-field textarea:focus,
+    .form-field select:focus { border-color:var(--gold); }
+    .form-field textarea { resize:vertical; min-height:90px; }
+    .form-field select { appearance:none; cursor:pointer; }
+    .form-field input::placeholder,
+    .form-field textarea::placeholder { color:var(--muted); }
+    .gdpr-note { font-size:0.72rem; color:var(--muted); line-height:1.7; margin-top:1.2rem; }
+
+    /* ── CONFIRMATION ── */
+    .confirm-icon {
+      width:72px; height:72px;
+      border-radius:50%;
+      background:var(--gold-dim);
+      border:2px solid var(--gold);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:1.8rem;
+      margin-bottom:1.5rem;
+    }
+    .confirm-heading {
+      font-family:'Playfair Display',serif;
+      font-size:2rem;
+      color:#fff;
+      margin-bottom:0.5rem;
+    }
+    .confirm-heading em { color:var(--gold); font-style:italic; }
+    .confirm-sub { font-size:0.88rem; color:var(--muted2); margin-bottom:2rem; line-height:1.7; }
+    .confirm-summary {
+      background:var(--bg3);
+      border:1px solid var(--border2);
+      padding:1.5rem;
+      margin-bottom:2rem;
+    }
+    .confirm-row {
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      padding:0.6rem 0;
+      border-bottom:1px solid var(--border);
+      font-size:0.85rem;
+    }
+    .confirm-row:last-child { border-bottom:none; }
+    .confirm-row .k { color:var(--muted2); }
+    .confirm-row .v { color:#fff; font-weight:500; text-align:right; }
+    .confirm-actions { display:flex; gap:1rem; flex-wrap:wrap; }
+
+    /* ── BUTTONS ── */
+    .btn-next {
+      display:inline-flex;
+      align-items:center;
+      gap:0.5rem;
+      padding:0.85rem 2.2rem;
+      background:var(--gold);
+      color:#000;
+      font-weight:700;
+      font-size:0.8rem;
+      letter-spacing:2px;
+      text-transform:uppercase;
+      border:none;
+      cursor:pointer;
+      font-family:'Inter',sans-serif;
+      transition:background 0.2s, transform 0.15s;
+      margin-top:2rem;
+    }
+    .btn-next:hover:not(:disabled) { background:var(--gold-light); transform:translateY(-1px); }
+    .btn-next:disabled { opacity:0.4; cursor:not-allowed; }
+    .btn-back {
+      display:inline-flex;
+      align-items:center;
+      gap:0.4rem;
+      padding:0.85rem 1.6rem;
+      background:transparent;
+      color:var(--muted2);
+      font-size:0.78rem;
+      letter-spacing:1.5px;
+      text-transform:uppercase;
+      border:1px solid var(--border2);
+      cursor:pointer;
+      font-family:'Inter',sans-serif;
+      transition:all 0.2s;
+      margin-top:2rem;
+    }
+    .btn-back:hover { border-color:var(--gold); color:var(--gold); }
+    .btn-row { display:flex; gap:1rem; align-items:center; }
+    .btn-outline-gold {
+      display:inline-block;
+      padding:0.85rem 2rem;
+      border:1px solid var(--gold);
+      color:var(--gold);
+      font-size:0.78rem;
+      letter-spacing:2px;
+      text-transform:uppercase;
+      font-weight:600;
+      cursor:pointer;
+      background:transparent;
+      font-family:'Inter',sans-serif;
+      text-decoration:none;
+      transition:background 0.2s, color 0.2s;
+    }
+    .btn-outline-gold:hover { background:var(--gold); color:#000; }
+
+    /* ── RIGHT SIDEBAR ── */
+    .book-sidebar {
+      padding:2.5rem 1.8rem;
+      position:sticky;
+      top:62px;
+      height:fit-content;
+    }
+    .sidebar-title {
+      font-size:0.62rem;
+      letter-spacing:3px;
+      text-transform:uppercase;
+      color:var(--muted);
+      font-weight:600;
+      margin-bottom:1.5rem;
+      padding-bottom:1rem;
+      border-bottom:1px solid var(--border);
+    }
+    .sb-salon {
+      display:flex;
+      align-items:center;
+      gap:0.8rem;
+      margin-bottom:1.5rem;
+      padding-bottom:1.5rem;
+      border-bottom:1px solid var(--border);
+    }
+    .sb-salon-icon {
+      width:40px; height:40px;
+      background:var(--gold-dim);
+      border:1px solid var(--gold);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:1.1rem;
+      flex-shrink:0;
+    }
+    .sb-salon-name { font-size:0.88rem; font-weight:600; color:#fff; }
+    .sb-salon-loc { font-size:0.72rem; color:var(--muted2); }
+    .sb-row {
+      display:flex;
+      flex-direction:column;
+      gap:0.3rem;
+      margin-bottom:1.2rem;
+      padding-bottom:1.2rem;
+      border-bottom:1px solid var(--border);
+    }
+    .sb-row:last-of-type { border-bottom:none; }
+    .sb-key { font-size:0.6rem; letter-spacing:2px; text-transform:uppercase; color:var(--muted); font-weight:600; }
+    .sb-val { font-size:0.88rem; color:var(--text); font-weight:500; }
+    .sb-val.gold { color:var(--gold); font-family:'Playfair Display',serif; font-size:1rem; }
+    .sb-empty { font-size:0.8rem; color:var(--muted); font-style:italic; }
+    .sb-total {
+      margin-top:1.5rem;
+      padding:1rem;
+      background:var(--gold-dim);
+      border:1px solid rgba(201,162,39,0.25);
+    }
+    .sb-total-label { font-size:0.62rem; letter-spacing:2px; text-transform:uppercase; color:var(--muted2); }
+    .sb-total-price { font-family:'Playfair Display',serif; font-size:1.8rem; color:var(--gold); font-weight:900; margin-top:0.2rem; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width:820px) {
+      .book-layout { grid-template-columns:1fr; }
+      .book-sidebar { display:none; }
+      .book-main { padding:1.5rem 1.2rem 4rem; border-right:none; }
+      .progress-step .step-label { display:none; }
+      .progress-step + .progress-step::before { width:1.5rem; }
+      .form-grid { grid-template-columns:1fr; }
+    }
+    @media (max-width:480px) {
+      .stylist-grid { grid-template-columns:repeat(2,1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="book-nav">
+  <a class="book-nav-logo" href="index.html">Mr <em>D</em> Hair</a>
+  <span class="book-nav-info">Pluggvägen 21b · Tyresö</span>
+  <a class="book-nav-back" href="index.html">← Tillbaka</a>
+</nav>
+
+<div class="book-layout">
+
+  <!-- ═══ MAIN ═══ -->
+  <main class="book-main">
+
+    <!-- PROGRESS -->
+    <div class="progress-bar" id="progressBar">
+      <div class="progress-step">
+        <div class="step-num active" id="sn1">1</div>
+        <span class="step-label active" id="sl1">Tjänst</span>
+      </div>
+      <div class="progress-step">
+        <div class="step-num" id="sn2">2</div>
+        <span class="step-label" id="sl2">Stylist</span>
+      </div>
+      <div class="progress-step">
+        <div class="step-num" id="sn3">3</div>
+        <span class="step-label" id="sl3">Datum &amp; Tid</span>
+      </div>
+      <div class="progress-step">
+        <div class="step-num" id="sn4">4</div>
+        <span class="step-label" id="sl4">Dina uppgifter</span>
+      </div>
+      <div class="progress-step">
+        <div class="step-num" id="sn5">5</div>
+        <span class="step-label" id="sl5">Bekräftelse</span>
+      </div>
+    </div>
+
+    <!-- ─── STEP 1: SERVICE ─── -->
+    <div class="step-panel active" id="step1">
+      <h2 class="step-heading">Välj <em>tjänst</em></h2>
+      <p class="step-sub">Välj den tjänst du vill boka. Du kan välja en tjänst per bokning.</p>
+
+      <div class="cat-tabs">
+        <button class="cat-tab active" data-cat="herr">Herr</button>
+        <button class="cat-tab" data-cat="dam">Dam</button>
+        <button class="cat-tab" data-cat="bryn">Bryn &amp; Fransar</button>
+      </div>
+
+      <div id="svc-herr" class="service-list">
+        <div class="svc-row" data-svc="herrklipp" data-name="Herrklippning" data-price="370" data-dur="30 min">
+          <div class="svc-row-left"><div class="svc-row-icon">✂️</div><div><div class="svc-row-name">Herrklippning</div><div class="svc-row-dur">30 min</div></div></div>
+          <div class="svc-row-right"><div class="svc-row-price">370 kr</div><div class="svc-row-pick"></div></div>
+        </div>
+        <div class="svc-row" data-svc="klipp-skagg" data-name="Klipp + Skägg" data-price="470" data-dur="45 min">
+          <div class="svc-row-left"><div class="svc-row-icon">🧔</div><div><div class="svc-row-name">Klipp + Skägg</div><div class="svc-row-dur">45 min</div></div></div>
+          <div class="svc-row-right"><div class="svc-row-price">470 kr</div><div class="svc-row-pick"></div></div>
+        </div>
+        <div class="svc-row" data-svc="lyx" data-name="Lyx Paket" data-price="795" data-dur="60 min">
+          <div class="svc-row-left"><div class="svc-row-icon">👑</div><div><div class="svc-row-name">Lyx Paket</div><div class="svc-row-dur">60 min · Hår, skägg &amp; ansiktsskrubb</div></div></div>
+          <div class="svc-row-right"><div class="svc-row-price">795 kr</div><div class="svc-row-pick"></div></div>
+        </div>
+        <div class="svc-row" data-svc="barn-h" data-name="Barnklipp (0–9 år)" data-price="260" data-dur="20 min">
+          <div class="svc-row-left"><div class="svc-row-icon">🧒</div><div><div class="svc-row-name">Barnklipp (0–9 år)</div><div class="svc-row-dur">20 min</div></div></div>
+          <div class="svc-row-right"><div class="svc-row-price">260 kr</div><div class="svc-row-pick"></div></div>
+        </div>
+      </div>
+
+      <div id="svc-dam" class="service-list" style="display:none">
+        <div class="svc-row" data-svc="damklipp" data-name="Damklippning" data-price="520" data-dur="45 min">
+          <div class="svc-row-left"><div class="svc-row-icon">💇</div><div><div class="svc-row-name">Damklippning</div><div class="svc-row-dur">45 min</div></div></div>
+          <div class="svc-row-right"><div class="svc-row-price">520 kr</div><div class="svc-row-pick"></div></div>
+        </div>
+        <div class="svc-row" data-svc="tvattstyling" data-name="Tvätt &amp; Blow Dry" data-price="450" data-dur="45 min">
+          <div class="svc-row-left"><div class="svc-row-icon">💨</div><div><div class="svc-row-name">Tvätt &amp; Blow Dry</div><div class="svc-row-dur">45 min</div></div></div>
+          <div class="svc-row-right"><div class="svc-row-price">450 kr</div><div class="svc-row-pick"></div></div>
+        </div>
+        <div class="svc-row" data-svc="barn-d" data-name="Barnklipp (0–12 år)" data-price="350" data-dur="20 min">
+          <div class="svc-row-left"><div class="svc-row-icon">🧒</div><div><div class="svc-row-name">Barnklipp (0–12 år)</div><div class="svc-row-dur">20 min</div></div></div>
+          <div class="svc-row-right"><div class="svc-row-price">350 kr</div><div class="svc-row-pick"></div></div>
+        </div>
+        <div class="svc-row" data-svc="grundfarg" data-name="Grundfärg" data-price="1290" data-dur="120 min">
+          <div class="svc-row-left"><div class="svc-row-icon">🎨</div><div><div class="svc-row-name">Grundfärg</div><div class="svc-row-dur">120 min</div></div></div>
+          <div class="svc-row-right"><div class="svc-row-price">1 290 kr</div><div class="svc-row-pick"></div></div>
+        </div>
+        <div class="svc-row" data-svc="slingor" data-name="Slingor (helår)" data-price="2290" data-dur="180 min">
+          <div class="svc-row-left"><div class="svc-row-icon">✨</div><div><div class="svc-row-name">Slingor (helår)</div><div class="svc-row-dur">180 min · Från-pris</div></div></div>
+          <div class="svc-row-right"><div class="svc-row-price">2 290 kr</div><div class="svc-row-pick"></div></div>
+        </div>
+        <div class="svc-row" data-svc="balayage" data-name="Balayage" data-price="2490" data-dur="180 min">
+          <div class="svc-row-left"><div class="svc-row-icon">🌿</div><div><div class="svc-row-name">Balayage</div><div class="svc-row-dur">180 min · Nya kunder · Återbesök 2 350 kr</div></div></div>
+          <div class="svc-row-right"><div class="svc-row-price">2 490 kr</div><div class="svc-row-pick"></div></div>
+        </div>
+      </div>
+
+      <div id="svc-bryn" class="service-list" style="display:none">
+        <div class="svc-row" data-svc="fransfarg" data-name="Fransinfärgning" data-price="200" data-dur="20 min">
+          <div class="svc-row-left"><div class="svc-row-icon">👁️</div><div><div class="svc-row-name">Fransinfärgning</div><div class="svc-row-dur">20 min</div></div></div>
+          <div class="svc-row-right"><div class="svc-row-price">200 kr</div><div class="svc-row-pick"></div></div>
+        </div>
+        <div class="svc-row" data-svc="brynfarg" data-name="Bryninfärgning" data-price="200" data-dur="20 min">
+          <div class="svc-row-left"><div class="svc-row-icon">🔍</div><div><div class="svc-row-name">Bryninfärgning</div><div class="svc-row-dur">20 min</div></div></div>
+          <div class="svc-row-right"><div class="svc-row-price">200 kr</div><div class="svc-row-pick"></div></div>
+        </div>
+        <div class="svc-row" data-svc="tradning" data-name="Trådning (helansikt)" data-price="400" data-dur="30 min">
+          <div class="svc-row-left"><div class="svc-row-icon">🪡</div><div><div class="svc-row-name">Trådning (helansikt)</div><div class="svc-row-dur">30 min</div></div></div>
+          <div class="svc-row-right"><div class="svc-row-price">400 kr</div><div class="svc-row-pick"></div></div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-next" id="btn1" disabled>Välj stylist →</button>
+      </div>
+    </div>
+
+    <!-- ─── STEP 2: STYLIST ─── -->
+    <div class="step-panel" id="step2">
+      <h2 class="step-heading">Välj <em>stylist</em></h2>
+      <p class="step-sub">Välj en av våra stylister eller låt oss välja åt dig.</p>
+
+      <div class="any-stylist" id="styAny" data-sty="any">
+        <div class="any-icon">🎲</div>
+        <div class="any-text">
+          <div class="t1">Valfri tillgänglig stylist</div>
+          <div class="t2">Nästa lediga tid hos vem som helst</div>
+        </div>
+      </div>
+
+      <div class="stylist-grid" id="stylistGrid">
+        <div class="stylist-card" data-sty="dana" data-sty-name="Dana" data-sty-role="Frisör / Barberare">
+          <div class="sty-avatar">💈</div>
+          <div class="sty-name">Dana</div>
+          <div class="sty-role">Frisör / Barberare</div>
+          <div class="sty-rating"><em>★</em> 5.0 · 1 716 rec.</div>
+        </div>
+        <div class="stylist-card" data-sty="basel" data-sty-name="Basel" data-sty-role="Frisör / Barberare">
+          <div class="sty-avatar">✂️</div>
+          <div class="sty-name">Basel</div>
+          <div class="sty-role">Frisör / Barberare</div>
+          <div class="sty-rating"><em>★</em> 4.9 · 867 rec.</div>
+        </div>
+        <div class="stylist-card" data-sty="kusai" data-sty-name="Kusai" data-sty-role="Frisör / Barberare">
+          <div class="sty-avatar">💈</div>
+          <div class="sty-name">Kusai</div>
+          <div class="sty-role">Frisör / Barberare</div>
+          <div class="sty-rating"><em>★</em> 4.9 · 472 rec.</div>
+        </div>
+        <div class="stylist-card" data-sty="hasse" data-sty-name="Hasse" data-sty-role="Frisör / Barberare">
+          <div class="sty-avatar">✂️</div>
+          <div class="sty-name">Hasse</div>
+          <div class="sty-role">Frisör / Barberare</div>
+          <div class="sty-rating"><em>★</em> 4.9 · 360 rec.</div>
+        </div>
+        <div class="stylist-card" data-sty="katerina" data-sty-name="Katerina" data-sty-role="Färg Specialist">
+          <div class="sty-avatar">🎨</div>
+          <div class="sty-name">Katerina</div>
+          <div class="sty-role">Färg Specialist</div>
+          <div class="sty-rating"><em>★</em> 4.9 · 299 rec.</div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-back" id="back2">← Tillbaka</button>
+        <button class="btn-next" id="btn2" disabled>Välj datum &amp; tid →</button>
+      </div>
+    </div>
+
+    <!-- ─── STEP 3: DATE & TIME ─── -->
+    <div class="step-panel" id="step3">
+      <h2 class="step-heading">Välj <em>datum &amp; tid</em></h2>
+      <p class="step-sub">Välj ett datum och en ledig tid som passar dig.</p>
+
+      <div class="cal-nav">
+        <button class="cal-arrow" id="calPrev">&#8592;</button>
+        <h3 id="calTitle"></h3>
+        <button class="cal-arrow" id="calNext">&#8594;</button>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+
+      <div id="slotsSection" style="display:none">
+        <p class="time-label" id="slotsLabel">Lediga tider</p>
+        <div class="slots-grid" id="slotsGrid"></div>
+      </div>
+      <p class="no-date-msg" id="noDateMsg">Välj ett datum för att se lediga tider.</p>
+
+      <div class="btn-row">
+        <button class="btn-back" id="back3">← Tillbaka</button>
+        <button class="btn-next" id="btn3" disabled>Dina uppgifter →</button>
+      </div>
+    </div>
+
+    <!-- ─── STEP 4: DETAILS ─── -->
+    <div class="step-panel" id="step4">
+      <h2 class="step-heading">Dina <em>uppgifter</em></h2>
+      <p class="step-sub">Fyll i dina kontaktuppgifter så skickar vi en bokningsbekräftelse.</p>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="fname">Förnamn *</label>
+          <input type="text" id="fname" placeholder="Anders" autocomplete="given-name" />
+        </div>
+        <div class="form-field">
+          <label for="lname">Efternamn *</label>
+          <input type="text" id="lname" placeholder="Lindqvist" autocomplete="family-name" />
+        </div>
+        <div class="form-field">
+          <label for="phone">Telefon *</label>
+          <input type="tel" id="phone" placeholder="070-000 00 00" autocomplete="tel" />
+        </div>
+        <div class="form-field">
+          <label for="email">E-post *</label>
+          <input type="email" id="email" placeholder="anders@example.com" autocomplete="email" />
+        </div>
+        <div class="form-field full">
+          <label for="note">Meddelande (valfritt)</label>
+          <textarea id="note" placeholder="Eventuella önskemål eller information till stylisten…"></textarea>
+        </div>
+      </div>
+
+      <p class="gdpr-note">Dina uppgifter används enbart för att hantera din bokning och skicka bekräftelse. Vi delar inte dina uppgifter med tredje part.</p>
+
+      <div class="btn-row">
+        <button class="btn-back" id="back4">← Tillbaka</button>
+        <button class="btn-next" id="btn4" disabled>Bekräfta bokning →</button>
+      </div>
+    </div>
+
+    <!-- ─── STEP 5: CONFIRMATION ─── -->
+    <div class="step-panel" id="step5">
+      <div class="confirm-icon">✅</div>
+      <h2 class="confirm-heading">Bokning <em>bekräftad!</em></h2>
+      <p class="confirm-sub" id="confirmSub">Tack för din bokning! En bekräftelse har skickats till din e-postadress. Vi ser fram emot att välkomna dig hos Mr D Hair.</p>
+
+      <div class="confirm-summary" id="confirmSummary"></div>
+
+      <div class="confirm-actions">
+        <a class="btn-outline-gold" href="index.html">← Tillbaka till startsidan</a>
+        <button class="btn-outline-gold" onclick="window.print()">Skriv ut bekräftelse</button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ═══ SIDEBAR ═══ -->
+  <aside class="book-sidebar">
+    <p class="sidebar-title">Din bokning</p>
+
+    <div class="sb-salon">
+      <div class="sb-salon-icon">💈</div>
+      <div>
+        <div class="sb-salon-name">Mr D Hair</div>
+        <div class="sb-salon-loc">Pluggvägen 21b, Tyresö</div>
+      </div>
+    </div>
+
+    <div class="sb-row">
+      <span class="sb-key">Tjänst</span>
+      <span class="sb-val" id="sb-svc"><span class="sb-empty">Inte valt</span></span>
+    </div>
+    <div class="sb-row">
+      <span class="sb-key">Stylist</span>
+      <span class="sb-val" id="sb-sty"><span class="sb-empty">Inte valt</span></span>
+    </div>
+    <div class="sb-row">
+      <span class="sb-key">Datum</span>
+      <span class="sb-val" id="sb-date"><span class="sb-empty">Inte valt</span></span>
+    </div>
+    <div class="sb-row">
+      <span class="sb-key">Tid</span>
+      <span class="sb-val" id="sb-time"><span class="sb-empty">Inte valt</span></span>
+    </div>
+    <div class="sb-row">
+      <span class="sb-key">Varaktighet</span>
+      <span class="sb-val" id="sb-dur"><span class="sb-empty">–</span></span>
+    </div>
+
+    <div class="sb-total" id="sbTotal" style="display:none">
+      <div class="sb-total-label">Pris</div>
+      <div class="sb-total-price" id="sb-price">–</div>
+    </div>
+  </aside>
+
+</div><!-- /book-layout -->
+
+<script>
+/* ═══════════════════════════════════════
+   STATE
+═══════════════════════════════════════ */
+const state = {
+  svc: null, svcName: '', svcPrice: 0, svcDur: '',
+  sty: null, styName: '',
+  date: null, dateStr: '',
+  time: null,
+  fname:'', lname:'', phone:'', email:'', note:''
+};
+let calYear, calMonth;
+
+/* ═══════════════════════════════════════
+   STEP NAVIGATION
+═══════════════════════════════════════ */
+let currentStep = 1;
+
+function goStep(n) {
+  document.getElementById('step' + currentStep).classList.remove('active');
+  currentStep = n;
+  document.getElementById('step' + n).classList.add('active');
+  updateProgress();
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+function updateProgress() {
+  for (let i=1; i<=5; i++) {
+    const num = document.getElementById('sn'+i);
+    const lbl = document.getElementById('sl'+i);
+    num.className = 'step-num' + (i < currentStep ? ' done' : i === currentStep ? ' active' : '');
+    lbl.className = 'step-label' + (i < currentStep ? ' done' : i === currentStep ? ' active' : '');
+    if (i < currentStep) num.textContent = '✓';
+    else num.textContent = i;
+  }
+}
+
+/* ═══════════════════════════════════════
+   SIDEBAR UPDATE
+═══════════════════════════════════════ */
+function updateSidebar() {
+  document.getElementById('sb-svc').innerHTML = state.svcName || '<span class="sb-empty">Inte valt</span>';
+  document.getElementById('sb-sty').innerHTML = state.styName || '<span class="sb-empty">Inte valt</span>';
+  document.getElementById('sb-date').innerHTML = state.dateStr || '<span class="sb-empty">Inte valt</span>';
+  document.getElementById('sb-time').innerHTML = state.time || '<span class="sb-empty">Inte valt</span>';
+  document.getElementById('sb-dur').innerHTML = state.svcDur || '<span class="sb-empty">–</span>';
+  if (state.svcPrice) {
+    document.getElementById('sbTotal').style.display = '';
+    document.getElementById('sb-price').textContent = state.svcPrice.toLocaleString('sv') + ' kr';
+  } else {
+    document.getElementById('sbTotal').style.display = 'none';
+  }
+}
+
+/* ═══════════════════════════════════════
+   STEP 1 – SERVICE
+═══════════════════════════════════════ */
+// Category tabs
+document.querySelectorAll('.cat-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    ['herr','dam','bryn'].forEach(c => {
+      document.getElementById('svc-' + c).style.display = c === tab.dataset.cat ? '' : 'none';
+    });
+  });
+});
+
+// Service select
+document.querySelectorAll('.svc-row').forEach(row => {
+  row.addEventListener('click', () => {
+    document.querySelectorAll('.svc-row').forEach(r => r.classList.remove('selected'));
+    row.classList.add('selected');
+    state.svc = row.dataset.svc;
+    state.svcName = row.dataset.name;
+    state.svcPrice = parseInt(row.dataset.price);
+    state.svcDur = row.dataset.dur;
+    document.getElementById('btn1').disabled = false;
+    updateSidebar();
+  });
+});
+
+document.getElementById('btn1').addEventListener('click', () => goStep(2));
+
+/* ═══════════════════════════════════════
+   STEP 2 – STYLIST
+═══════════════════════════════════════ */
+function selectStylist(el, id, name) {
+  document.querySelectorAll('.stylist-card, .any-stylist').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  state.sty = id;
+  state.styName = name;
+  document.getElementById('btn2').disabled = false;
+  updateSidebar();
+}
+
+document.getElementById('styAny').addEventListener('click', function() {
+  selectStylist(this, 'any', 'Valfri stylist');
+});
+
+document.querySelectorAll('.stylist-card').forEach(card => {
+  card.addEventListener('click', function() {
+    selectStylist(this, this.dataset.sty, this.dataset.styName);
+  });
+});
+
+document.getElementById('btn2').addEventListener('click', () => {
+  initCalendar();
+  goStep(3);
+});
+document.getElementById('back2').addEventListener('click', () => goStep(1));
+
+/* ═══════════════════════════════════════
+   STEP 3 – CALENDAR & TIME
+═══════════════════════════════════════ */
+const SV_MONTHS = ['Januari','Februari','Mars','April','Maj','Juni','Juli','Augusti','September','Oktober','November','December'];
+const SV_DAYS = ['Mån','Tis','Ons','Tor','Fre','Lör','Sön'];
+const SV_DAYS_FULL = ['söndag','måndag','tisdag','onsdag','torsdag','fredag','lördag'];
+const SV_MONTHS_FULL = ['januari','februari','mars','april','maj','juni','juli','augusti','september','oktober','november','december'];
+
+// Pseudo-random taken slots seeded by date string
+function getTakenSlots(dateStr) {
+  const seed = dateStr.split('-').reduce((a,b) => a + parseInt(b), 0);
+  const all = getAllSlots(new Date(dateStr).getDay());
+  return all.filter((_, i) => (seed * (i+1) * 7) % 13 < 4);
+}
+
+function getAllSlots(dayOfWeek) {
+  if (dayOfWeek === 0) return [];
+  if (dayOfWeek === 6) {
+    const s = [];
+    for (let h=10; h<17; h++) { s.push(pad(h)+':00'); s.push(pad(h)+':30'); }
+    return s;
+  }
+  const s = [];
+  for (let h=10; h<19; h++) { s.push(pad(h)+':00'); s.push(pad(h)+':30'); }
+  return s;
+}
+function pad(n) { return n < 10 ? '0'+n : ''+n; }
+
+function initCalendar() {
+  const now = new Date();
+  calYear = now.getFullYear();
+  calMonth = now.getMonth();
+  renderCal();
+}
+
+function renderCal() {
+  const now = new Date(); now.setHours(0,0,0,0);
+  const title = SV_MONTHS[calMonth] + ' ' + calYear;
+  document.getElementById('calTitle').textContent = title;
+
+  const prevBtn = document.getElementById('calPrev');
+  const todayM = new Date();
+  prevBtn.disabled = (calYear === todayM.getFullYear() && calMonth <= todayM.getMonth());
+
+  const grid = document.getElementById('calGrid');
+  grid.innerHTML = '';
+
+  SV_DAYS.forEach(d => {
+    const h = document.createElement('div');
+    h.className = 'cal-day-header';
+    h.textContent = d;
+    grid.appendChild(h);
+  });
+
+  const firstDay = new Date(calYear, calMonth, 1);
+  let startOffset = firstDay.getDay() - 1;
+  if (startOffset < 0) startOffset = 6;
+
+  for (let i=0; i<startOffset; i++) {
+    const e = document.createElement('div'); e.className='cal-day empty'; grid.appendChild(e);
+  }
+
+  const days = new Date(calYear, calMonth+1, 0).getDate();
+  for (let d=1; d<=days; d++) {
+    const date = new Date(calYear, calMonth, d);
+    const dateStr = calYear + '-' + pad(calMonth+1) + '-' + pad(d);
+    const el = document.createElement('div');
+    el.className = 'cal-day';
+    el.textContent = d;
+
+    if (date < now) { el.classList.add('past'); }
+    else if (date.getDay() === 0) { el.classList.add('closed'); }
+    else {
+      if (date.getTime() === now.getTime()) el.classList.add('today');
+      if (state.date === dateStr) el.classList.add('selected');
+      el.addEventListener('click', () => selectDate(dateStr, date));
+    }
+    grid.appendChild(el);
+  }
+}
+
+function selectDate(dateStr, dateObj) {
+  state.date = dateStr;
+  state.time = null;
+  const dow = dateObj.getDay();
+  const day = SV_DAYS_FULL[dow];
+  const mon = SV_MONTHS_FULL[dateObj.getMonth()];
+  state.dateStr = day.charAt(0).toUpperCase() + day.slice(1) + ' ' + dateObj.getDate() + ' ' + mon + ' ' + dateObj.getFullYear();
+  renderCal();
+  renderSlots(dateStr, dateObj);
+  document.getElementById('btn3').disabled = true;
+  updateSidebar();
+}
+
+function renderSlots(dateStr, dateObj) {
+  const sec = document.getElementById('slotsSection');
+  const msg = document.getElementById('noDateMsg');
+  const grid = document.getElementById('slotsGrid');
+  const lbl = document.getElementById('slotsLabel');
+  grid.innerHTML = '';
+
+  const all = getAllSlots(dateObj.getDay());
+  if (!all.length) { sec.style.display='none'; msg.style.display=''; msg.textContent='Stängt denna dag.'; return; }
+
+  const taken = getTakenSlots(dateStr);
+  lbl.textContent = 'Lediga tider – ' + all.length - taken.length + ' tillgängliga';
+
+  all.forEach(t => {
+    const el = document.createElement('div');
+    el.className = 'slot';
+    el.textContent = t;
+    if (taken.includes(t)) { el.classList.add('taken'); }
+    else {
+      if (state.time === t) el.classList.add('selected');
+      el.addEventListener('click', () => {
+        state.time = t;
+        document.querySelectorAll('.slot').forEach(s => s.classList.remove('selected'));
+        el.classList.add('selected');
+        document.getElementById('btn3').disabled = false;
+        updateSidebar();
+      });
+    }
+    grid.appendChild(el);
+  });
+
+  sec.style.display = '';
+  msg.style.display = 'none';
+}
+
+document.getElementById('calPrev').addEventListener('click', () => {
+  calMonth--; if (calMonth < 0) { calMonth=11; calYear--; }
+  renderCal();
+});
+document.getElementById('calNext').addEventListener('click', () => {
+  calMonth++; if (calMonth > 11) { calMonth=0; calYear++; }
+  renderCal();
+});
+
+document.getElementById('btn3').addEventListener('click', () => goStep(4));
+document.getElementById('back3').addEventListener('click', () => goStep(2));
+
+/* ═══════════════════════════════════════
+   STEP 4 – CUSTOMER DETAILS
+═══════════════════════════════════════ */
+function validateStep4() {
+  const ok = ['fname','lname','phone','email'].every(id => document.getElementById(id).value.trim().length > 1);
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(document.getElementById('email').value);
+  document.getElementById('btn4').disabled = !(ok && emailOk);
+}
+
+['fname','lname','phone','email','note'].forEach(id => {
+  document.getElementById(id).addEventListener('input', () => {
+    state[id] = document.getElementById(id).value;
+    if (['fname','lname','phone','email'].includes(id)) validateStep4();
+  });
+});
+
+document.getElementById('btn4').addEventListener('click', () => {
+  buildConfirmation();
+  goStep(5);
+});
+document.getElementById('back4').addEventListener('click', () => goStep(3));
+
+/* ═══════════════════════════════════════
+   STEP 5 – CONFIRMATION
+═══════════════════════════════════════ */
+function buildConfirmation() {
+  const name = state.fname + ' ' + state.lname;
+  document.getElementById('confirmSub').textContent =
+    'Tack ' + state.fname + '! Din bokning är mottagen. En bekräftelse skickas till ' + state.email + '. Vi ser fram emot att välkomna dig!';
+
+  const rows = [
+    ['Tjänst', state.svcName],
+    ['Stylist', state.styName],
+    ['Datum', state.dateStr],
+    ['Tid', state.time],
+    ['Varaktighet', state.svcDur],
+    ['Pris', state.svcPrice.toLocaleString('sv') + ' kr'],
+    ['Namn', name],
+    ['Telefon', state.phone],
+    ['E-post', state.email],
+    state.note ? ['Meddelande', state.note] : null,
+  ].filter(Boolean);
+
+  document.getElementById('confirmSummary').innerHTML = rows.map(([k,v]) =>
+    `<div class="confirm-row"><span class="k">${k}</span><span class="v">${v}</span></div>`
+  ).join('');
+
+  // Save to localStorage
+  try {
+    const bookings = JSON.parse(localStorage.getItem('mrdHairBookings') || '[]');
+    bookings.push({ ...state, created: new Date().toISOString() });
+    localStorage.setItem('mrdHairBookings', JSON.stringify(bookings));
+  } catch(e) {}
+}
+</script>
+
+</body>
+</html>
