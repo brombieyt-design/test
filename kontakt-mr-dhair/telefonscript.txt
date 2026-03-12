@@ -1,0 +1,39 @@
+TELEFONSCRIPT – KONTAKT MED MR D HAIR
+======================================
+
+--- ÖPPNING ---
+
+"Hej, får jag prata med ägaren till Mr D Hair?"
+
+[Vänta på svar]
+
+--- PRESENTATION ---
+
+"Hej [namn]! Jag heter [ditt namn]. Jag ringer för att vi har byggt en
+ny webbplats åt er barbershop i Tyresö – helt kostnadsfritt som ett
+förslag – och undrar om du har 5 minuter att ta en titt?"
+
+[Vänta på svar]
+
+--- OM DE VILL VETA MER ---
+
+"Sidan har prislista för alla era tjänster, en bokningsknapp direkt
+till Bokadirekt, info om personalen, och kontaktuppgifter med
+öppettider. Vi kan anpassa allt efter era önskemål – logga, bilder,
+priser, vad som helst."
+
+--- AVSLUTNING / BOKA MÖTE ---
+
+"Kan vi boka ett kort möte, antingen på plats i salongen eller via
+telefon? Det tar inte mer än 15–20 minuter."
+
+[Om ja:]
+"Perfekt! Vad passar dig bäst – [dag] eller [dag]?"
+
+[Om inte nu:]
+"Absolut, inga problem. Jag skickar ett mail med länken till sidan
+så kan du titta i lugn och ro. Vad är din mailadress?"
+
+--- AVSLUT ---
+
+"Tack så mycket! Vi hörs snart. Ha en bra dag!"
