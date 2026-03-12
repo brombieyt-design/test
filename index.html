@@ -4,789 +4,1081 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mr D Hair – Barbershop i Tyresö</title>
+  <meta name="description" content="Mr D Hair – Tyresös bästa barbershop och frisörssalong. Boka online via Bokadirekt. Pluggvägen 21b, Tyresö." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --gold: #c9a227;
       --gold-light: #e0b830;
-      --gold-dim: rgba(201,162,39,0.15);
-      --bg: #0a0a0a;
-      --bg2: #111111;
-      --bg3: #181818;
-      --border: #222;
-      --text: #f0e6d3;
-      --muted: #8a7a66;
+      --gold-dim: rgba(201,162,39,0.12);
+      --bg:  #090909;
+      --bg2: #101010;
+      --bg3: #161616;
+      --bg4: #1c1c1c;
+      --border: #202020;
+      --border2: #2a2a2a;
+      --text: #ede3d4;
+      --muted: #6e6456;
+      --muted2: #9a8a76;
     }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; font-size:16px; }
+    body { font-family:'Inter',sans-serif; background:var(--bg); color:var(--text); overflow-x:hidden; }
+    img { display:block; max-width:100%; }
+    a { color:inherit; text-decoration:none; }
 
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      overflow-x: hidden;
-    }
-
-    /* ── NAV ── */
-    nav {
-      position: fixed;
-      top: 0; width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1.2rem 3rem;
-      z-index: 200;
-      transition: background 0.4s, backdrop-filter 0.4s, border-color 0.4s;
-      border-bottom: 1px solid transparent;
-    }
-    nav.scrolled {
-      background: rgba(10,10,10,0.92);
-      backdrop-filter: blur(12px);
-      border-color: var(--border);
-    }
-    .nav-logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.4rem;
-      font-weight: 900;
-      color: var(--gold);
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      text-decoration: none;
-    }
-    .nav-logo span { color: var(--text); }
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 2.5rem;
-      align-items: center;
-    }
-    nav a {
-      color: #bbb;
-      text-decoration: none;
-      font-size: 0.78rem;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-    nav a:hover { color: var(--gold); }
-    .nav-book {
-      background: var(--gold) !important;
-      color: #000 !important;
-      padding: 0.5rem 1.2rem;
-      font-weight: 600 !important;
-      transition: background 0.2s !important;
-    }
-    .nav-book:hover { background: var(--gold-light) !important; color: #000 !important; }
-
-    /* ── HERO ── */
-    .hero {
-      position: relative;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      overflow: hidden;
-    }
-    .hero-bg {
-      position: absolute;
-      inset: 0;
-      background: url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1600&q=85') center/cover no-repeat;
-      transform: scale(1.06);
-      transition: transform 8s ease-out;
-    }
-    .hero-bg.loaded { transform: scale(1); }
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(160deg, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.55) 60%, rgba(0,0,0,0.82) 100%);
-    }
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      padding: 2rem;
-      opacity: 0;
-      transform: translateY(24px);
-      animation: fadeUp 1s 0.3s forwards;
-    }
-    .hero-eyebrow {
-      font-size: 0.7rem;
-      letter-spacing: 5px;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 1.2rem;
-      font-weight: 500;
-    }
-    .hero h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(3.5rem, 10vw, 7.5rem);
-      font-weight: 900;
-      line-height: 0.95;
-      color: #fff;
-      letter-spacing: -1px;
-      margin-bottom: 0.4rem;
-    }
-    .hero h1 em {
-      font-style: italic;
-      color: var(--gold);
-    }
-    .hero-sub {
-      font-size: 0.85rem;
-      color: #aaa;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      margin: 1.4rem 0 2.2rem;
-    }
-    .hero-actions {
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-    .btn-primary {
-      display: inline-block;
-      padding: 0.9rem 2.4rem;
+    /* ════════════════════════════════
+       ANNOUNCEMENT BAR
+    ════════════════════════════════ */
+    .topbar {
       background: var(--gold);
       color: #000;
-      font-weight: 700;
-      text-decoration: none;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      font-size: 0.8rem;
-      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
-      box-shadow: 0 4px 24px rgba(201,162,39,0.35);
+      text-align:center;
+      font-size:0.72rem;
+      font-weight:600;
+      letter-spacing:2px;
+      text-transform:uppercase;
+      padding:0.5rem 1rem;
+      position:relative;
+      z-index:300;
     }
-    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(201,162,39,0.45); }
-    .btn-outline {
-      display: inline-block;
-      padding: 0.9rem 2.4rem;
-      border: 1px solid rgba(255,255,255,0.35);
-      color: #fff;
-      font-weight: 500;
-      text-decoration: none;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      font-size: 0.8rem;
-      transition: border-color 0.2s, color 0.2s;
-    }
-    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+    .topbar a { color:#000; text-decoration:underline; text-underline-offset:2px; }
 
-    /* rating pill */
-    .rating-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: rgba(0,0,0,0.5);
-      border: 1px solid rgba(201,162,39,0.5);
-      padding: 0.45rem 1rem;
-      border-radius: 2rem;
-      font-size: 0.8rem;
-      margin-bottom: 2rem;
-      backdrop-filter: blur(6px);
+    /* ════════════════════════════════
+       NAV
+    ════════════════════════════════ */
+    nav {
+      position:fixed;
+      top:0; width:100%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:1.1rem 3rem;
+      z-index:250;
+      transition:background 0.4s, border-color 0.4s, top 0.3s;
+      border-bottom:1px solid transparent;
     }
-    .stars { color: var(--gold); letter-spacing: 1px; }
+    .has-topbar nav { top:2.2rem; }
+    nav.scrolled {
+      background:rgba(9,9,9,0.94);
+      backdrop-filter:blur(16px);
+      -webkit-backdrop-filter:blur(16px);
+      border-color:var(--border);
+      top:0 !important;
+    }
+    .nav-logo {
+      font-family:'Playfair Display',serif;
+      font-size:1.35rem;
+      font-weight:900;
+      color:#fff;
+      letter-spacing:2px;
+      text-transform:uppercase;
+    }
+    .nav-logo em { color:var(--gold); font-style:italic; }
+    .nav-links {
+      list-style:none;
+      display:flex;
+      gap:2.2rem;
+      align-items:center;
+    }
+    .nav-links a {
+      color:rgba(255,255,255,0.6);
+      font-size:0.75rem;
+      letter-spacing:1.5px;
+      text-transform:uppercase;
+      font-weight:500;
+      transition:color 0.2s;
+    }
+    .nav-links a:hover { color:#fff; }
+    .nav-book-btn {
+      background:var(--gold) !important;
+      color:#000 !important;
+      padding:0.5rem 1.3rem !important;
+      font-weight:700 !important;
+      letter-spacing:1.5px !important;
+      transition:background 0.2s, transform 0.1s !important;
+    }
+    .nav-book-btn:hover { background:var(--gold-light) !important; transform:translateY(-1px); }
+
+    /* hamburger */
+    .hamburger {
+      display:none;
+      flex-direction:column;
+      gap:5px;
+      cursor:pointer;
+      padding:4px;
+      background:none;
+      border:none;
+    }
+    .hamburger span {
+      display:block;
+      width:24px; height:2px;
+      background:#fff;
+      transition:transform 0.3s, opacity 0.3s;
+    }
+    .hamburger.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity:0; }
+    .hamburger.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+
+    /* mobile menu */
+    .mobile-menu {
+      position:fixed;
+      inset:0;
+      background:rgba(9,9,9,0.97);
+      backdrop-filter:blur(20px);
+      z-index:240;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:2.5rem;
+      opacity:0;
+      pointer-events:none;
+      transition:opacity 0.3s;
+    }
+    .mobile-menu.open { opacity:1; pointer-events:all; }
+    .mobile-menu a {
+      font-family:'Playfair Display',serif;
+      font-size:2rem;
+      font-weight:700;
+      color:#fff;
+      letter-spacing:2px;
+      transition:color 0.2s;
+    }
+    .mobile-menu a:hover { color:var(--gold); }
+    .mobile-menu .m-book {
+      margin-top:1rem;
+      background:var(--gold);
+      color:#000 !important;
+      font-family:'Inter',sans-serif !important;
+      font-size:0.85rem !important;
+      font-weight:700 !important;
+      padding:0.9rem 2.5rem;
+      letter-spacing:2px;
+      text-transform:uppercase;
+    }
+
+    /* ════════════════════════════════
+       HERO
+    ════════════════════════════════ */
+    .hero {
+      position:relative;
+      min-height:100vh;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      overflow:hidden;
+    }
+    .hero-left {
+      position:relative;
+      z-index:2;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      padding:8rem 4rem 6rem 5rem;
+      background:linear-gradient(90deg, rgba(9,9,9,1) 70%, rgba(9,9,9,0) 100%);
+    }
+    .hero-right {
+      position:relative;
+    }
+    .hero-bg-img {
+      position:absolute;
+      inset:0;
+      background:url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1600&q=85') center/cover no-repeat;
+      transform:scale(1.08);
+      transition:transform 10s ease-out;
+    }
+    .hero-bg-img.loaded { transform:scale(1); }
+    .hero-bg-overlay {
+      position:absolute;
+      inset:0;
+      background:linear-gradient(270deg, rgba(9,9,9,0) 20%, rgba(9,9,9,0.7) 100%);
+    }
+
+    .hero-eyebrow {
+      font-size:0.68rem;
+      letter-spacing:5px;
+      text-transform:uppercase;
+      color:var(--gold);
+      font-weight:600;
+      margin-bottom:1.4rem;
+      opacity:0;
+      animation:fadeUp 0.8s 0.2s forwards;
+    }
+    .hero h1 {
+      font-family:'Playfair Display',serif;
+      font-size:clamp(3rem,6vw,6rem);
+      font-weight:900;
+      line-height:1;
+      color:#fff;
+      margin-bottom:1.5rem;
+      opacity:0;
+      animation:fadeUp 0.8s 0.4s forwards;
+    }
+    .hero h1 em { color:var(--gold); font-style:italic; display:block; }
+    .hero-desc {
+      font-size:0.9rem;
+      color:var(--muted2);
+      line-height:1.8;
+      max-width:380px;
+      margin-bottom:2.2rem;
+      opacity:0;
+      animation:fadeUp 0.8s 0.6s forwards;
+    }
+    .hero-actions {
+      display:flex;
+      gap:1rem;
+      flex-wrap:wrap;
+      margin-bottom:2.8rem;
+      opacity:0;
+      animation:fadeUp 0.8s 0.75s forwards;
+    }
+    .hero-meta {
+      display:flex;
+      align-items:center;
+      gap:1.5rem;
+      opacity:0;
+      animation:fadeUp 0.8s 0.9s forwards;
+    }
+    .hero-rating {
+      display:flex;
+      align-items:center;
+      gap:0.5rem;
+      font-size:0.78rem;
+      color:var(--muted2);
+    }
+    .hero-rating strong { color:#fff; font-size:1rem; }
+    .hero-sep { width:1px; height:28px; background:var(--border2); }
+    .hero-open-status {
+      font-size:0.72rem;
+      font-weight:600;
+      letter-spacing:1px;
+      text-transform:uppercase;
+    }
+    .hero-open-status.open { color:#4caf7d; }
+    .hero-open-status.closed { color:#c0392b; }
+
+    /* vertical text on right edge */
+    .hero-vert-text {
+      position:absolute;
+      bottom:3rem;
+      right:2rem;
+      writing-mode:vertical-rl;
+      font-size:0.65rem;
+      letter-spacing:4px;
+      text-transform:uppercase;
+      color:rgba(255,255,255,0.25);
+      z-index:3;
+    }
 
     /* scroll indicator */
     .scroll-hint {
-      position: absolute;
-      bottom: 2.5rem;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.4rem;
-      color: rgba(255,255,255,0.4);
-      font-size: 0.65rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      animation: bounce 2s infinite;
-      z-index: 2;
+      position:absolute;
+      bottom:2.5rem;
+      left:50%;
+      transform:translateX(-50%);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:0.5rem;
+      color:rgba(255,255,255,0.35);
+      font-size:0.6rem;
+      letter-spacing:3px;
+      text-transform:uppercase;
+      z-index:3;
+      animation:bounceY 2.4s ease-in-out infinite;
     }
-    .scroll-hint svg { width: 18px; opacity: 0.5; }
+    .scroll-hint svg { width:16px; }
 
-    /* ── STATS BAR ── */
+    /* ════════════════════════════════
+       STATS BAR
+    ════════════════════════════════ */
     .stats-bar {
-      background: var(--gold);
-      padding: 1.2rem 2rem;
-      display: flex;
-      justify-content: center;
-      gap: 4rem;
-      flex-wrap: wrap;
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      border-top:1px solid var(--border);
+      border-bottom:1px solid var(--border);
     }
-    .stat {
-      text-align: center;
-      color: #000;
+    .stat-item {
+      padding:1.6rem 1rem;
+      text-align:center;
+      border-right:1px solid var(--border);
+      transition:background 0.2s;
     }
+    .stat-item:last-child { border-right:none; }
+    .stat-item:hover { background:var(--bg2); }
     .stat-num {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.6rem;
-      font-weight: 900;
-      line-height: 1;
+      font-family:'Playfair Display',serif;
+      font-size:1.8rem;
+      font-weight:900;
+      color:var(--gold);
+      line-height:1;
+      display:block;
     }
-    .stat-label {
-      font-size: 0.65rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      font-weight: 600;
-      opacity: 0.7;
-      margin-top: 0.2rem;
-    }
-
-    /* ── SECTIONS ── */
-    section { padding: 6rem 2rem; }
-    .section-label {
-      font-size: 0.65rem;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      color: var(--gold);
-      font-weight: 600;
-      text-align: center;
-      margin-bottom: 0.75rem;
-    }
-    .section-title {
-      font-family: 'Playfair Display', serif;
-      text-align: center;
-      font-size: clamp(1.8rem, 4vw, 2.8rem);
-      color: #fff;
-      margin-bottom: 0.75rem;
-      line-height: 1.2;
-    }
-    .section-title em { color: var(--gold); font-style: italic; }
-    .section-divider {
-      width: 50px;
-      height: 2px;
-      background: var(--gold);
-      margin: 0 auto 3.5rem;
+    .stat-lbl {
+      font-size:0.62rem;
+      letter-spacing:2.5px;
+      text-transform:uppercase;
+      color:var(--muted);
+      font-weight:500;
+      margin-top:0.35rem;
     }
 
-    /* ── SERVICES ── */
-    #services { background: var(--bg2); }
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1px;
-      max-width: 1000px;
-      margin: 0 auto;
-      background: var(--border);
-      border: 1px solid var(--border);
+    /* ════════════════════════════════
+       SHARED SECTION HEADER
+    ════════════════════════════════ */
+    section { padding:6rem 2rem; }
+    .sh {
+      text-align:center;
+      margin-bottom:3.5rem;
     }
-    .service-card {
-      background: var(--bg3);
-      padding: 2.2rem 1.8rem;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-      transition: background 0.25s;
-      cursor: default;
+    .sh-eyebrow {
+      font-size:0.62rem;
+      letter-spacing:5px;
+      text-transform:uppercase;
+      color:var(--gold);
+      font-weight:600;
+      margin-bottom:0.7rem;
     }
-    .service-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 2px;
-      background: var(--gold);
-      transform: scaleX(0);
-      transition: transform 0.3s;
+    .sh-title {
+      font-family:'Playfair Display',serif;
+      font-size:clamp(1.8rem,4vw,2.8rem);
+      color:#fff;
+      line-height:1.15;
     }
-    .service-card:hover { background: #1f1f1f; }
-    .service-card:hover::before { transform: scaleX(1); }
-    .service-icon {
-      font-size: 1.8rem;
-      margin-bottom: 1rem;
-      display: block;
-      filter: grayscale(0.3);
-    }
-    .service-name {
-      font-size: 0.75rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: #aaa;
-      font-weight: 500;
-      margin-bottom: 0.6rem;
-    }
-    .service-price {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.8rem;
-      font-weight: 700;
-      color: var(--gold);
-    }
-    .service-note {
-      font-size: 0.72rem;
-      color: var(--muted);
-      margin-top: 0.35rem;
+    .sh-title em { color:var(--gold); font-style:italic; }
+    .sh-line {
+      width:44px; height:2px;
+      background:var(--gold);
+      margin:1rem auto 0;
     }
 
-    .services-cat {
-      text-align: center;
-      font-size: 0.65rem;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      color: var(--muted);
-      font-weight: 600;
-      margin-bottom: 1rem;
+    /* ════════════════════════════════
+       SERVICES — TABS
+    ════════════════════════════════ */
+    #services { background:var(--bg2); }
+    .service-tabs {
+      display:flex;
+      justify-content:center;
+      gap:0;
+      margin-bottom:2.5rem;
+      border:1px solid var(--border);
+      width:fit-content;
+      margin-left:auto;
+      margin-right:auto;
+    }
+    .tab-btn {
+      padding:0.7rem 2rem;
+      background:var(--bg3);
+      color:var(--muted2);
+      font-size:0.72rem;
+      letter-spacing:2px;
+      text-transform:uppercase;
+      font-weight:600;
+      cursor:pointer;
+      border:none;
+      border-right:1px solid var(--border);
+      transition:background 0.2s, color 0.2s;
+      font-family:'Inter',sans-serif;
+    }
+    .tab-btn:last-child { border-right:none; }
+    .tab-btn.active { background:var(--gold); color:#000; }
+    .tab-btn:not(.active):hover { background:var(--bg4); color:#fff; }
+    .tab-panel { display:none; }
+    .tab-panel.active { display:block; }
+    .svc-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+      gap:1px;
+      max-width:1000px;
+      margin:0 auto;
+      background:var(--border);
+      border:1px solid var(--border);
+    }
+    .svc-card {
+      background:var(--bg3);
+      padding:2rem 1.6rem;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+      transition:background 0.25s;
+    }
+    .svc-card::after {
+      content:'';
+      position:absolute;
+      inset:0;
+      background:linear-gradient(180deg,var(--gold-dim) 0%,transparent 100%);
+      opacity:0;
+      transition:opacity 0.3s;
+    }
+    .svc-card:hover { background:var(--bg4); }
+    .svc-card:hover::after { opacity:1; }
+    .svc-icon { font-size:1.7rem; margin-bottom:0.9rem; display:block; position:relative; z-index:1; }
+    .svc-name {
+      font-size:0.72rem;
+      letter-spacing:2px;
+      text-transform:uppercase;
+      color:var(--muted2);
+      font-weight:500;
+      margin-bottom:0.6rem;
+      position:relative; z-index:1;
+    }
+    .svc-price {
+      font-family:'Playfair Display',serif;
+      font-size:1.7rem;
+      font-weight:700;
+      color:var(--gold);
+      position:relative; z-index:1;
+    }
+    .svc-note {
+      font-size:0.7rem;
+      color:var(--muted);
+      margin-top:0.4rem;
+      position:relative; z-index:1;
+      line-height:1.5;
     }
 
-    /* ── TEAM CARDS ── */
+    /* ════════════════════════════════
+       GALLERY STRIP
+    ════════════════════════════════ */
+    #gallery { padding:0; overflow:hidden; }
+    .gallery-strip {
+      display:grid;
+      grid-template-columns:repeat(5,1fr);
+      height:320px;
+    }
+    .gallery-img {
+      overflow:hidden;
+      position:relative;
+    }
+    .gallery-img img {
+      width:100%; height:100%;
+      object-fit:cover;
+      filter:grayscale(0.5) brightness(0.75);
+      transition:transform 0.6s ease, filter 0.4s;
+    }
+    .gallery-img:hover img { transform:scale(1.07); filter:grayscale(0) brightness(0.9); }
+
+    /* ════════════════════════════════
+       HOURS + MAP
+    ════════════════════════════════ */
+    #hours { background:var(--bg); }
+    .hours-wrap {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:3.5rem;
+      max-width:920px;
+      margin:0 auto;
+      align-items:start;
+    }
+    .open-status-bar {
+      display:inline-flex;
+      align-items:center;
+      gap:0.5rem;
+      padding:0.4rem 1rem;
+      border:1px solid;
+      font-size:0.7rem;
+      font-weight:600;
+      letter-spacing:2px;
+      text-transform:uppercase;
+      margin-bottom:1.5rem;
+    }
+    .open-status-bar.open { border-color:#4caf7d; color:#4caf7d; }
+    .open-status-bar.closed { border-color:#c0392b; color:#c0392b; }
+    .open-dot { width:7px; height:7px; border-radius:50%; background:currentColor; animation:pulse 2s infinite; }
+    .hours-list { list-style:none; }
+    .hours-row {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:0.9rem 0;
+      border-bottom:1px solid var(--border);
+      font-size:0.88rem;
+      transition:background 0.15s;
+    }
+    .hours-row:last-child { border-bottom:none; }
+    .hours-row.today { background:var(--gold-dim); margin:0 -0.8rem; padding-left:0.8rem; padding-right:0.8rem; border-radius:2px; }
+    .h-day { color:var(--muted2); }
+    .h-day .today-tag {
+      font-size:0.58rem;
+      background:var(--gold);
+      color:#000;
+      padding:0.1rem 0.4rem;
+      font-weight:700;
+      letter-spacing:1px;
+      text-transform:uppercase;
+      margin-left:0.5rem;
+      vertical-align:middle;
+    }
+    .h-time { color:var(--gold); font-weight:600; letter-spacing:0.5px; }
+    .h-time.closed { color:var(--muted); font-style:italic; font-weight:400; }
+    .map-wrap {
+      border:1px solid var(--border);
+      overflow:hidden;
+    }
+    .map-wrap iframe {
+      width:100%; height:280px;
+      border:none; display:block;
+      filter:grayscale(0.85) contrast(1.1) brightness(0.9);
+      transition:filter 0.4s;
+    }
+    .map-wrap:hover iframe { filter:grayscale(0.2) contrast(1) brightness(1); }
+    .map-footer {
+      padding:1.1rem 1.4rem;
+      border-top:1px solid var(--border);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+    .map-footer p { font-size:0.82rem; color:var(--muted2); line-height:1.6; }
+    .map-footer strong { color:var(--text); font-weight:500; }
+    .map-dir {
+      font-size:0.65rem;
+      letter-spacing:1.5px;
+      text-transform:uppercase;
+      color:var(--gold);
+      white-space:nowrap;
+      border-bottom:1px solid var(--gold);
+      padding-bottom:1px;
+      transition:opacity 0.2s;
+    }
+    .map-dir:hover { opacity:0.7; }
+
+    /* ════════════════════════════════
+       ABOUT
+    ════════════════════════════════ */
+    #about { background:var(--bg2); }
+    .about-wrap {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:5rem;
+      max-width:1040px;
+      margin:0 auto;
+      align-items:center;
+    }
+    .about-photo { position:relative; }
+    .about-photo img {
+      width:100%;
+      aspect-ratio:4/5;
+      object-fit:cover;
+      filter:grayscale(0.2);
+    }
+    .about-photo-badge {
+      position:absolute;
+      bottom:-1.2rem; right:-1.2rem;
+      background:var(--gold);
+      color:#000;
+      padding:1.1rem 1.3rem;
+      text-align:center;
+    }
+    .about-photo-badge .n { font-family:'Playfair Display',serif; font-size:2.2rem; font-weight:900; line-height:1; display:block; }
+    .about-photo-badge .l { font-size:0.58rem; letter-spacing:2px; text-transform:uppercase; font-weight:700; }
+    .about-body .eyebrow { font-size:0.62rem; letter-spacing:5px; text-transform:uppercase; color:var(--gold); font-weight:600; margin-bottom:0.7rem; }
+    .about-body h2 {
+      font-family:'Playfair Display',serif;
+      font-size:clamp(1.8rem,3.5vw,2.6rem);
+      color:#fff;
+      line-height:1.2;
+      margin-bottom:0.8rem;
+    }
+    .about-body h2 em { color:var(--gold); font-style:italic; }
+    .about-divider { width:44px; height:2px; background:var(--gold); margin-bottom:1.6rem; }
+    .about-lead {
+      font-family:'Playfair Display',serif;
+      font-size:1.15rem;
+      color:rgba(255,255,255,0.85);
+      line-height:1.6;
+      margin-bottom:1.1rem;
+    }
+    .about-body p {
+      font-size:0.88rem;
+      color:var(--muted2);
+      line-height:1.95;
+      margin-bottom:1rem;
+    }
+    .about-features {
+      list-style:none;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:0.5rem 1rem;
+      margin-top:1.4rem;
+    }
+    .about-features li {
+      font-size:0.78rem;
+      color:var(--muted2);
+      display:flex;
+      align-items:center;
+      gap:0.5rem;
+    }
+    .about-features li::before { content:''; width:6px; height:6px; background:var(--gold); border-radius:50%; flex-shrink:0; }
+
+    /* ════════════════════════════════
+       TEAM
+    ════════════════════════════════ */
+    #team { background:var(--bg); }
     .team-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 1px;
-      max-width: 900px;
-      margin: 0 auto;
-      background: var(--border);
-      border: 1px solid var(--border);
+      display:grid;
+      grid-template-columns:repeat(5,1fr);
+      gap:1px;
+      max-width:1000px;
+      margin:0 auto;
+      background:var(--border);
+      border:1px solid var(--border);
     }
     .team-card {
-      background: var(--bg3);
-      padding: 1.8rem 1.2rem;
-      text-align: center;
-      transition: background 0.2s;
+      background:var(--bg2);
+      padding:2rem 1.2rem;
+      text-align:center;
+      transition:background 0.2s;
     }
-    .team-card:hover { background: #1f1f1f; }
-    .team-avatar {
-      width: 64px; height: 64px;
-      border-radius: 50%;
-      background: var(--border);
-      margin: 0 auto 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.6rem;
-      border: 2px solid var(--border);
-      transition: border-color 0.2s;
+    .team-card:hover { background:var(--bg3); }
+    .t-avatar {
+      width:68px; height:68px;
+      border-radius:50%;
+      background:var(--bg3);
+      margin:0 auto 1rem;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:1.7rem;
+      border:2px solid var(--border2);
+      transition:border-color 0.25s, transform 0.25s;
     }
-    .team-card:hover .team-avatar { border-color: var(--gold); }
-    .team-name {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 0.2rem;
-    }
-    .team-role {
-      font-size: 0.65rem;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 0.6rem;
-    }
-    .team-stars { color: var(--gold); font-size: 0.7rem; }
-    .team-reviews { font-size: 0.7rem; color: var(--muted); margin-top: 0.15rem; }
+    .team-card:hover .t-avatar { border-color:var(--gold); transform:scale(1.06); }
+    .t-name { font-size:0.9rem; font-weight:600; color:#fff; margin-bottom:0.15rem; }
+    .t-role { font-size:0.62rem; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); margin-bottom:0.7rem; }
+    .t-stars { color:var(--gold); font-size:0.65rem; letter-spacing:1px; }
+    .t-count { font-size:0.68rem; color:var(--muted); margin-top:0.2rem; }
 
-    /* ── HOURS + MAP ── */
-    #hours { background: var(--bg); }
-    .hours-layout {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      max-width: 860px;
-      margin: 0 auto;
-      align-items: start;
+    /* ════════════════════════════════
+       REVIEWS
+    ════════════════════════════════ */
+    #reviews { background:var(--bg2); }
+    .reviews-grid {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:1px;
+      max-width:1000px;
+      margin:0 auto;
+      background:var(--border);
+      border:1px solid var(--border);
     }
-    .hours-list { list-style: none; }
-    .hours-list li {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1rem 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.9rem;
+    .review-card {
+      background:var(--bg3);
+      padding:2.2rem 1.8rem;
+      transition:background 0.2s;
     }
-    .hours-list li:last-child { border-bottom: none; }
-    .day { color: #aaa; font-weight: 400; }
-    .time { color: var(--gold); font-weight: 600; letter-spacing: 1px; }
-    .time.closed { color: var(--muted); font-style: italic; }
-    .today-badge {
-      font-size: 0.6rem;
-      background: var(--gold);
-      color: #000;
-      padding: 0.15rem 0.45rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      margin-left: 0.5rem;
-      vertical-align: middle;
+    .review-card:hover { background:var(--bg4); }
+    .rv-stars { color:var(--gold); font-size:0.8rem; letter-spacing:2px; margin-bottom:1rem; }
+    .rv-text {
+      font-size:0.88rem;
+      color:var(--muted2);
+      line-height:1.85;
+      font-style:italic;
+      margin-bottom:1.4rem;
     }
-    .map-box {
-      border: 1px solid var(--border);
-      overflow: hidden;
-      background: var(--bg3);
+    .rv-text::before { content:'\201C'; color:var(--gold); font-size:1.4rem; line-height:0; vertical-align:-0.3em; margin-right:0.1rem; font-style:normal; }
+    .rv-author { display:flex; align-items:center; gap:0.75rem; }
+    .rv-initials {
+      width:36px; height:36px;
+      border-radius:50%;
+      background:var(--gold-dim);
+      border:1px solid var(--gold);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:0.72rem;
+      font-weight:700;
+      color:var(--gold);
+      flex-shrink:0;
     }
-    .map-box iframe {
-      width: 100%;
-      height: 260px;
-      border: none;
-      display: block;
-      filter: grayscale(0.8) contrast(1.1);
-      transition: filter 0.3s;
-    }
-    .map-box:hover iframe { filter: grayscale(0.3) contrast(1.05); }
-    .map-info {
-      padding: 1.2rem 1.4rem;
-      border-top: 1px solid var(--border);
-    }
-    .map-info p { font-size: 0.85rem; color: #aaa; }
-    .map-info strong { color: var(--text); font-weight: 500; }
+    .rv-name { font-size:0.8rem; font-weight:600; color:#fff; }
+    .rv-via { font-size:0.62rem; color:var(--muted); letter-spacing:1px; text-transform:uppercase; }
 
-    /* ── ABOUT / TEAM ── */
-    #about { background: var(--bg2); }
-    .about-layout {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5rem;
-      max-width: 1000px;
-      margin: 0 auto;
-      align-items: center;
+    /* ════════════════════════════════
+       CONTACT
+    ════════════════════════════════ */
+    #contact { background:var(--bg); }
+    .contact-grid {
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:1px;
+      max-width:900px;
+      margin:0 auto 3rem;
+      background:var(--border);
+      border:1px solid var(--border);
     }
-    .about-img {
-      position: relative;
+    .c-card {
+      background:var(--bg2);
+      padding:2rem 1.4rem;
+      text-align:center;
+      transition:background 0.2s;
     }
-    .about-img img {
-      width: 100%;
-      aspect-ratio: 4/5;
-      object-fit: cover;
-      display: block;
-      filter: grayscale(0.25);
-    }
-    .about-img-badge {
-      position: absolute;
-      bottom: -1rem;
-      right: -1rem;
-      background: var(--gold);
-      color: #000;
-      padding: 1rem 1.2rem;
-      text-align: center;
-      font-weight: 700;
-    }
-    .about-img-badge .big { font-family: 'Playfair Display', serif; font-size: 2rem; display: block; line-height: 1; }
-    .about-img-badge .small { font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase; }
-    .about-text .lead {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.4rem;
-      color: #fff;
-      line-height: 1.5;
-      margin-bottom: 1.2rem;
-    }
-    .about-text p {
-      color: #888;
-      font-size: 0.9rem;
-      line-height: 1.9;
-      margin-bottom: 1.2rem;
-    }
-    .team-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 1.5rem;
-    }
-    .team-tag {
-      border: 1px solid var(--border);
-      padding: 0.35rem 0.85rem;
-      font-size: 0.75rem;
-      color: #aaa;
-      letter-spacing: 1px;
-    }
-    .team-tag:first-child { border-color: var(--gold); color: var(--gold); }
+    .c-card:hover { background:var(--bg3); }
+    .c-icon { font-size:1.5rem; margin-bottom:0.8rem; display:block; }
+    .c-label { font-size:0.6rem; letter-spacing:3px; text-transform:uppercase; color:var(--gold); font-weight:600; margin-bottom:0.4rem; }
+    .c-val { font-size:0.85rem; color:var(--muted2); line-height:1.6; }
+    .c-val a { color:var(--muted2); transition:color 0.2s; }
+    .c-val a:hover { color:var(--gold); }
 
-    /* ── CONTACT ── */
-    #contact { background: var(--bg); }
-    .contact-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1px;
-      max-width: 760px;
-      margin: 0 auto 3rem;
-      background: var(--border);
-      border: 1px solid var(--border);
+    .cta-banner {
+      max-width:900px;
+      margin:0 auto;
+      background:var(--bg2);
+      border:1px solid var(--border);
+      padding:3.5rem 2rem;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
     }
-    .contact-card {
-      background: var(--bg3);
-      padding: 2rem 1.5rem;
-      text-align: center;
-      transition: background 0.2s;
+    .cta-banner::before {
+      content:'';
+      position:absolute;
+      inset:0;
+      background:radial-gradient(ellipse at center, rgba(201,162,39,0.07) 0%, transparent 70%);
     }
-    .contact-card:hover { background: var(--bg2); }
-    .contact-card .c-icon {
-      font-size: 1.6rem;
-      margin-bottom: 0.75rem;
-      display: block;
+    .cta-banner h3 {
+      font-family:'Playfair Display',serif;
+      font-size:clamp(1.6rem,3vw,2.2rem);
+      color:#fff;
+      margin-bottom:0.5rem;
+      position:relative;
     }
-    .contact-card .c-label {
-      font-size: 0.65rem;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--gold);
-      font-weight: 600;
-      margin-bottom: 0.4rem;
-    }
-    .contact-card .c-val { color: #ccc; font-size: 0.9rem; }
-    .contact-card a { color: #ccc; text-decoration: none; transition: color 0.2s; }
-    .contact-card a:hover { color: var(--gold); }
-    .book-cta {
-      text-align: center;
-      padding: 3rem 2rem;
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      max-width: 760px;
-      margin: 0 auto;
-    }
-    .book-cta p {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.6rem;
-      color: #fff;
-      margin-bottom: 1.4rem;
-    }
-    .book-cta p em { color: var(--gold); font-style: italic; }
+    .cta-banner h3 em { color:var(--gold); font-style:italic; }
+    .cta-banner p { font-size:0.85rem; color:var(--muted2); margin-bottom:2rem; position:relative; }
+    .cta-banner .btn-primary { position:relative; }
 
-    /* ── FOOTER ── */
+    /* ════════════════════════════════
+       BUTTONS
+    ════════════════════════════════ */
+    .btn-primary {
+      display:inline-block;
+      padding:0.9rem 2.4rem;
+      background:var(--gold);
+      color:#000;
+      font-weight:700;
+      letter-spacing:2px;
+      text-transform:uppercase;
+      font-size:0.78rem;
+      transition:background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow:0 4px 28px rgba(201,162,39,0.3);
+    }
+    .btn-primary:hover { background:var(--gold-light); transform:translateY(-2px); box-shadow:0 8px 36px rgba(201,162,39,0.42); }
+    .btn-outline {
+      display:inline-block;
+      padding:0.9rem 2.4rem;
+      border:1px solid rgba(255,255,255,0.3);
+      color:#fff;
+      font-weight:500;
+      letter-spacing:2px;
+      text-transform:uppercase;
+      font-size:0.78rem;
+      transition:border-color 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { border-color:var(--gold); color:var(--gold); }
+
+    /* ════════════════════════════════
+       FLOATING MOBILE BOOK BTN
+    ════════════════════════════════ */
+    .float-book {
+      display:none;
+      position:fixed;
+      bottom:1.5rem;
+      left:50%;
+      transform:translateX(-50%);
+      background:var(--gold);
+      color:#000;
+      font-weight:700;
+      font-size:0.78rem;
+      letter-spacing:2px;
+      text-transform:uppercase;
+      padding:0.85rem 2.5rem;
+      z-index:200;
+      box-shadow:0 6px 30px rgba(201,162,39,0.45);
+      white-space:nowrap;
+    }
+
+    /* ════════════════════════════════
+       FOOTER
+    ════════════════════════════════ */
     footer {
-      background: #060606;
-      border-top: 1px solid var(--border);
-      padding: 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
+      background:#050505;
+      border-top:1px solid var(--border);
     }
-    .footer-logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.1rem;
-      color: var(--gold);
-      letter-spacing: 3px;
-      font-weight: 900;
+    .footer-top {
+      display:grid;
+      grid-template-columns:1.4fr 1fr 1fr;
+      gap:3rem;
+      max-width:1000px;
+      margin:0 auto;
+      padding:3.5rem 2rem 2.5rem;
     }
-    footer p { font-size: 0.75rem; color: var(--muted); }
-    .footer-links { display: flex; gap: 1.5rem; }
-    .footer-links a { color: var(--muted); text-decoration: none; font-size: 0.75rem; letter-spacing: 1px; text-transform: uppercase; transition: color 0.2s; }
-    .footer-links a:hover { color: var(--gold); }
+    .footer-brand .fl { font-family:'Playfair Display',serif; font-size:1.3rem; font-weight:900; color:var(--gold); letter-spacing:3px; text-transform:uppercase; margin-bottom:0.8rem; }
+    .footer-brand p { font-size:0.8rem; color:var(--muted); line-height:1.8; }
+    .footer-col h4 { font-size:0.62rem; letter-spacing:3px; text-transform:uppercase; color:var(--muted); margin-bottom:1.2rem; }
+    .footer-col ul { list-style:none; display:flex; flex-direction:column; gap:0.7rem; }
+    .footer-col li a { font-size:0.82rem; color:var(--muted2); transition:color 0.2s; }
+    .footer-col li a:hover { color:var(--gold); }
+    .footer-bottom {
+      border-top:1px solid var(--border);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:1.2rem 2rem;
+      max-width:1000px;
+      margin:0 auto;
+      gap:1rem;
+      flex-wrap:wrap;
+    }
+    .footer-bottom p { font-size:0.72rem; color:var(--muted); }
+    .bokadirekt-badge {
+      display:inline-flex;
+      align-items:center;
+      gap:0.4rem;
+      font-size:0.68rem;
+      color:var(--muted);
+      letter-spacing:1px;
+    }
+    .bokadirekt-badge span { color:var(--gold); }
 
-    /* ── ANIMATIONS ── */
+    /* ════════════════════════════════
+       ANIMATIONS
+    ════════════════════════════════ */
     @keyframes fadeUp {
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity:0; transform:translateY(22px); }
+      to   { opacity:1; transform:translateY(0); }
     }
-    @keyframes bounce {
-      0%, 100% { transform: translateX(-50%) translateY(0); }
-      50% { transform: translateX(-50%) translateY(6px); }
+    @keyframes bounceY {
+      0%,100% { transform:translateX(-50%) translateY(0); }
+      50%      { transform:translateX(-50%) translateY(7px); }
+    }
+    @keyframes pulse {
+      0%,100% { opacity:1; }
+      50%      { opacity:0.4; }
     }
     .reveal {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
+      opacity:0;
+      transform:translateY(28px);
+      transition:opacity 0.65s ease, transform 0.65s ease;
     }
-    .reveal.visible { opacity: 1; transform: none; }
+    .reveal.up { opacity:1; transform:none; }
+    .reveal[data-delay="1"] { transition-delay:0.1s; }
+    .reveal[data-delay="2"] { transition-delay:0.2s; }
+    .reveal[data-delay="3"] { transition-delay:0.3s; }
+    .reveal[data-delay="4"] { transition-delay:0.4s; }
+    .reveal[data-delay="5"] { transition-delay:0.5s; }
 
-    /* ── MOBILE ── */
-    @media (max-width: 768px) {
-      nav { padding: 1rem 1.5rem; }
-      nav ul { display: none; }
-      .hours-layout, .about-layout { grid-template-columns: 1fr; gap: 2.5rem; }
-      .about-img { display: none; }
-      .stats-bar { gap: 2rem; }
-      footer { flex-direction: column; text-align: center; }
+    /* ════════════════════════════════
+       RESPONSIVE
+    ════════════════════════════════ */
+    @media (max-width:900px) {
+      .hero { grid-template-columns:1fr; min-height:100svh; }
+      .hero-left { padding:7rem 2rem 5rem; background:none; }
+      .hero-right { position:absolute; inset:0; z-index:0; }
+      .hero-left { position:relative; z-index:2; background:linear-gradient(0deg, rgba(9,9,9,0.92) 60%, rgba(9,9,9,0.5) 100%); }
+      .hero-bg-overlay { background:rgba(9,9,9,0.55); }
+      .hero-vert-text { display:none; }
+      .stats-bar { grid-template-columns:repeat(2,1fr); }
+      .stat-item:nth-child(2) { border-right:none; }
+      .team-grid { grid-template-columns:repeat(3,1fr); }
+      .reviews-grid { grid-template-columns:1fr; }
+      .about-wrap { grid-template-columns:1fr; gap:2.5rem; }
+      .about-photo { display:none; }
+      .hours-wrap { grid-template-columns:1fr; }
+      .contact-grid { grid-template-columns:repeat(2,1fr); }
+      .footer-top { grid-template-columns:1fr; gap:2rem; }
+      .gallery-strip { grid-template-columns:repeat(3,1fr); height:220px; }
+      .gallery-img:nth-child(4), .gallery-img:nth-child(5) { display:none; }
+    }
+    @media (max-width:640px) {
+      nav { padding:1rem 1.2rem; }
+      .nav-links { display:none; }
+      .hamburger { display:flex; }
+      .float-book { display:block; }
+      .team-grid { grid-template-columns:repeat(2,1fr); }
+      .contact-grid { grid-template-columns:1fr; }
+      .hero-actions .btn-outline { display:none; }
+      .gallery-strip { grid-template-columns:repeat(2,1fr); height:180px; }
+      .gallery-img:nth-child(3) { display:none; }
+      section { padding:4rem 1.2rem; }
     }
   </style>
 </head>
 <body>
 
+<!-- TOPBAR -->
+<div class="topbar" id="topbar">
+  Boka din tid enkelt online &nbsp;·&nbsp; <a href="https://www.bokadirekt.se/places/dhair-tyreso-39563" target="_blank" rel="noopener">Bokadirekt.se</a>
+</div>
+
 <!-- NAV -->
 <nav id="navbar">
-  <a class="nav-logo" href="#">Mr <em style="color:var(--gold);font-style:italic">D</em> Hair</a>
-  <ul>
+  <a class="nav-logo" href="#">Mr <em>D</em> Hair</a>
+  <ul class="nav-links">
     <li><a href="#services">Priser</a></li>
     <li><a href="#hours">Öppettider</a></li>
     <li><a href="#about">Om oss</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#reviews">Recensioner</a></li>
     <li><a href="#contact">Kontakt</a></li>
-    <li><a class="nav-book" href="https://www.bokadirekt.se/places/dhair-tyreso-39563" target="_blank" rel="noopener">Boka tid</a></li>
+    <li><a class="nav-book-btn" href="https://www.bokadirekt.se/places/dhair-tyreso-39563" target="_blank" rel="noopener">Boka tid</a></li>
   </ul>
+  <button class="hamburger" id="hamburger" aria-label="Meny">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
 
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" class="mm-link">Priser</a>
+  <a href="#hours" class="mm-link">Öppettider</a>
+  <a href="#about" class="mm-link">Om oss</a>
+  <a href="#team" class="mm-link">Team</a>
+  <a href="#reviews" class="mm-link">Recensioner</a>
+  <a href="#contact" class="mm-link">Kontakt</a>
+  <a class="m-book" href="https://www.bokadirekt.se/places/dhair-tyreso-39563" target="_blank" rel="noopener">Boka tid nu</a>
+</div>
+
 <!-- HERO -->
-<section class="hero">
-  <div class="hero-bg" id="heroBg"></div>
-  <div class="hero-overlay"></div>
-  <div class="hero-content">
+<section class="hero" id="hero">
+  <div class="hero-left">
     <p class="hero-eyebrow">Barbershop &amp; Frisör · Tyresö</p>
     <h1>Mr <em>D</em> Hair</h1>
-    <p class="hero-sub">Pluggvägen 21b · 135 46 Tyresö</p>
-    <div class="rating-pill">
-      <span class="stars">★★★★★</span>
-      <span>5.0 &nbsp;·&nbsp; 3 714 recensioner</span>
-    </div>
+    <p class="hero-desc">Professionella klippningar, hårfärgning och styling i hjärtat av Tyresö. Boka enkelt online.</p>
     <div class="hero-actions">
       <a class="btn-primary" href="https://www.bokadirekt.se/places/dhair-tyreso-39563" target="_blank" rel="noopener">Boka tid nu</a>
       <a class="btn-outline" href="#services">Se priser</a>
     </div>
+    <div class="hero-meta">
+      <div class="hero-rating">
+        <strong>5.0</strong>
+        <span style="color:var(--gold)">★★★★★</span>
+        <span>· 3 714 rec.</span>
+      </div>
+      <div class="hero-sep"></div>
+      <div class="hero-open-status" id="openStatus">Laddar…</div>
+    </div>
   </div>
+  <div class="hero-right">
+    <div class="hero-bg-img" id="heroBg"></div>
+    <div class="hero-bg-overlay"></div>
+  </div>
+  <div class="hero-vert-text">Pluggvägen 21b · Tyresö · Sverige</div>
   <div class="scroll-hint">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
     Scrolla
   </div>
 </section>
 
-<!-- STATS BAR -->
+<!-- STATS -->
 <div class="stats-bar">
-  <div class="stat">
-    <div class="stat-num">5.0★</div>
-    <div class="stat-label">Betyg</div>
+  <div class="stat-item">
+    <span class="stat-num" data-count="5.0" data-suffix="★">0</span>
+    <span class="stat-lbl">Snittbetyg</span>
   </div>
-  <div class="stat">
-    <div class="stat-num">3 714</div>
-    <div class="stat-label">Recensioner</div>
+  <div class="stat-item">
+    <span class="stat-num" data-count="3714" data-suffix="">0</span>
+    <span class="stat-lbl">Recensioner</span>
   </div>
-  <div class="stat">
-    <div class="stat-num">5</div>
-    <div class="stat-label">Stylister</div>
+  <div class="stat-item">
+    <span class="stat-num" data-count="5" data-suffix="">0</span>
+    <span class="stat-lbl">Stylister</span>
   </div>
-  <div class="stat">
-    <div class="stat-num">Mån–Lör</div>
-    <div class="stat-label">Öppet</div>
+  <div class="stat-item">
+    <span class="stat-num">Mån–Lör</span>
+    <span class="stat-lbl">Öppet</span>
   </div>
 </div>
 
 <!-- SERVICES -->
 <section id="services">
-  <div class="reveal">
-    <p class="section-label">Vad vi erbjuder</p>
-    <h2 class="section-title">Tjänster &amp; <em>Priser</em></h2>
-    <div class="section-divider"></div>
+  <div class="sh reveal">
+    <p class="sh-eyebrow">Vad vi erbjuder</p>
+    <h2 class="sh-title">Tjänster &amp; <em>Priser</em></h2>
+    <div class="sh-line"></div>
   </div>
-  <!-- Herr -->
-  <p class="services-cat reveal">Herr</p>
-  <div class="services-grid reveal">
-    <div class="service-card">
-      <span class="service-icon">✂️</span>
-      <div class="service-name">Herrklippning</div>
-      <div class="service-price">370 kr</div>
-    </div>
-    <div class="service-card">
-      <span class="service-icon">🧔</span>
-      <div class="service-name">Klipp + Skägg</div>
-      <div class="service-price">470 kr</div>
-    </div>
-    <div class="service-card">
-      <span class="service-icon">👑</span>
-      <div class="service-name">Lyx Paket</div>
-      <div class="service-price">795 kr</div>
-      <div class="service-note">Hår, skägg &amp; ansiktsskrubb</div>
-    </div>
-    <div class="service-card">
-      <span class="service-icon">🧒</span>
-      <div class="service-name">Barnklipp (0–9 år)</div>
-      <div class="service-price">260 kr</div>
+
+  <div style="text-align:center">
+    <div class="service-tabs reveal">
+      <button class="tab-btn active" data-tab="herr">Herr</button>
+      <button class="tab-btn" data-tab="dam">Dam</button>
+      <button class="tab-btn" data-tab="bryn">Bryn &amp; Fransar</button>
     </div>
   </div>
-  <!-- Dam -->
-  <p class="services-cat reveal" style="margin-top:3rem">Dam</p>
-  <div class="services-grid reveal">
-    <div class="service-card">
-      <span class="service-icon">💇</span>
-      <div class="service-name">Damklippning</div>
-      <div class="service-price">520 kr</div>
-    </div>
-    <div class="service-card">
-      <span class="service-icon">💨</span>
-      <div class="service-name">Tvätt &amp; Blow Dry</div>
-      <div class="service-price">450 kr</div>
-    </div>
-    <div class="service-card">
-      <span class="service-icon">🧒</span>
-      <div class="service-name">Barnklipp (0–12 år)</div>
-      <div class="service-price">350 kr</div>
-    </div>
-    <div class="service-card">
-      <span class="service-icon">🎨</span>
-      <div class="service-name">Grundfärg</div>
-      <div class="service-price">1 290 kr</div>
-    </div>
-    <div class="service-card">
-      <span class="service-icon">✨</span>
-      <div class="service-name">Slingor (helår)</div>
-      <div class="service-price">från 2 290 kr</div>
-    </div>
-    <div class="service-card">
-      <span class="service-icon">🌿</span>
-      <div class="service-name">Balayage</div>
-      <div class="service-price">från 2 490 kr</div>
-      <div class="service-note">Nya kunder · Återbesök 2 350 kr</div>
+
+  <div class="tab-panel active" id="tab-herr">
+    <div class="svc-grid">
+      <div class="svc-card reveal" data-delay="1"><span class="svc-icon">✂️</span><div class="svc-name">Herrklippning</div><div class="svc-price">370 kr</div></div>
+      <div class="svc-card reveal" data-delay="2"><span class="svc-icon">🧔</span><div class="svc-name">Klipp + Skägg</div><div class="svc-price">470 kr</div></div>
+      <div class="svc-card reveal" data-delay="3"><span class="svc-icon">👑</span><div class="svc-name">Lyx Paket</div><div class="svc-price">795 kr</div><div class="svc-note">Hår, skägg &amp; ansiktsskrubb</div></div>
+      <div class="svc-card reveal" data-delay="4"><span class="svc-icon">🧒</span><div class="svc-name">Barnklipp (0–9 år)</div><div class="svc-price">260 kr</div></div>
     </div>
   </div>
-  <!-- Bryn & Fransar -->
-  <p class="services-cat reveal" style="margin-top:3rem">Bryn &amp; Fransar</p>
-  <div class="services-grid reveal">
-    <div class="service-card">
-      <span class="service-icon">👁️</span>
-      <div class="service-name">Fransinfärgning</div>
-      <div class="service-price">200 kr</div>
+
+  <div class="tab-panel" id="tab-dam">
+    <div class="svc-grid">
+      <div class="svc-card reveal" data-delay="1"><span class="svc-icon">💇</span><div class="svc-name">Damklippning</div><div class="svc-price">520 kr</div></div>
+      <div class="svc-card reveal" data-delay="2"><span class="svc-icon">💨</span><div class="svc-name">Tvätt &amp; Blow Dry</div><div class="svc-price">450 kr</div></div>
+      <div class="svc-card reveal" data-delay="3"><span class="svc-icon">🧒</span><div class="svc-name">Barnklipp (0–12 år)</div><div class="svc-price">350 kr</div></div>
+      <div class="svc-card reveal" data-delay="4"><span class="svc-icon">🎨</span><div class="svc-name">Grundfärg</div><div class="svc-price">1 290 kr</div></div>
+      <div class="svc-card reveal" data-delay="5"><span class="svc-icon">✨</span><div class="svc-name">Slingor (helår)</div><div class="svc-price">från 2 290 kr</div></div>
+      <div class="svc-card reveal" data-delay="5"><span class="svc-icon">🌿</span><div class="svc-name">Balayage</div><div class="svc-price">från 2 490 kr</div><div class="svc-note">Nya kunder · Återbesök 2 350 kr</div></div>
     </div>
-    <div class="service-card">
-      <span class="service-icon">🔍</span>
-      <div class="service-name">Bryninfärgning</div>
-      <div class="service-price">200 kr</div>
-    </div>
-    <div class="service-card">
-      <span class="service-icon">🪡</span>
-      <div class="service-name">Trådning (helansikt)</div>
-      <div class="service-price">400 kr</div>
+  </div>
+
+  <div class="tab-panel" id="tab-bryn">
+    <div class="svc-grid">
+      <div class="svc-card reveal" data-delay="1"><span class="svc-icon">👁️</span><div class="svc-name">Fransinfärgning</div><div class="svc-price">200 kr</div></div>
+      <div class="svc-card reveal" data-delay="2"><span class="svc-icon">🔍</span><div class="svc-name">Bryninfärgning</div><div class="svc-price">200 kr</div></div>
+      <div class="svc-card reveal" data-delay="3"><span class="svc-icon">🪡</span><div class="svc-name">Trådning (helansikt)</div><div class="svc-price">400 kr</div></div>
     </div>
   </div>
 </section>
 
-<!-- HOURS + MAP -->
-<section id="hours">
-  <div class="reveal">
-    <p class="section-label">När vi finns här</p>
-    <h2 class="section-title">Öppet&shy;<em>tider</em></h2>
-    <div class="section-divider"></div>
+<!-- GALLERY -->
+<div id="gallery">
+  <div class="gallery-strip">
+    <div class="gallery-img"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=500&q=80" alt="Barbershop" loading="lazy" /></div>
+    <div class="gallery-img"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=500&q=80" alt="Klippning" loading="lazy" /></div>
+    <div class="gallery-img"><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=500&q=80" alt="Barberstol" loading="lazy" /></div>
+    <div class="gallery-img"><img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=500&q=80" alt="Frisör" loading="lazy" /></div>
+    <div class="gallery-img"><img src="https://images.unsplash.com/photo-1567894340315-735d7c361db0?w=500&q=80" alt="Salong" loading="lazy" /></div>
   </div>
-  <div class="hours-layout reveal">
-    <div>
+</div>
+
+<!-- HOURS -->
+<section id="hours">
+  <div class="sh reveal">
+    <p class="sh-eyebrow">När vi finns här</p>
+    <h2 class="sh-title">Öppet<em>tider</em></h2>
+    <div class="sh-line"></div>
+  </div>
+  <div class="hours-wrap">
+    <div class="reveal">
+      <div class="open-status-bar" id="openBar">
+        <div class="open-dot"></div>
+        <span id="openBarText">Laddar…</span>
+      </div>
       <ul class="hours-list">
-        <li>
-          <span class="day">Måndag <span class="today-badge" id="badge-mon" style="display:none">Idag</span></span>
-          <span class="time">10:00 – 19:00</span>
-        </li>
-        <li>
-          <span class="day">Tisdag <span class="today-badge" id="badge-tue" style="display:none">Idag</span></span>
-          <span class="time">10:00 – 19:00</span>
-        </li>
-        <li>
-          <span class="day">Onsdag <span class="today-badge" id="badge-wed" style="display:none">Idag</span></span>
-          <span class="time">10:00 – 19:00</span>
-        </li>
-        <li>
-          <span class="day">Torsdag <span class="today-badge" id="badge-thu" style="display:none">Idag</span></span>
-          <span class="time">10:00 – 19:00</span>
-        </li>
-        <li>
-          <span class="day">Fredag <span class="today-badge" id="badge-fri" style="display:none">Idag</span></span>
-          <span class="time">10:00 – 19:00</span>
-        </li>
-        <li>
-          <span class="day">Lördag <span class="today-badge" id="badge-sat" style="display:none">Idag</span></span>
-          <span class="time">10:00 – 17:00</span>
-        </li>
-        <li>
-          <span class="day">Söndag <span class="today-badge" id="badge-sun" style="display:none">Idag</span></span>
-          <span class="time closed">Stängt</span>
-        </li>
+        <li class="hours-row" id="hr-mon"><span class="h-day">Måndag <span class="today-tag" style="display:none">Idag</span></span><span class="h-time">10:00 – 19:00</span></li>
+        <li class="hours-row" id="hr-tue"><span class="h-day">Tisdag <span class="today-tag" style="display:none">Idag</span></span><span class="h-time">10:00 – 19:00</span></li>
+        <li class="hours-row" id="hr-wed"><span class="h-day">Onsdag <span class="today-tag" style="display:none">Idag</span></span><span class="h-time">10:00 – 19:00</span></li>
+        <li class="hours-row" id="hr-thu"><span class="h-day">Torsdag <span class="today-tag" style="display:none">Idag</span></span><span class="h-time">10:00 – 19:00</span></li>
+        <li class="hours-row" id="hr-fri"><span class="h-day">Fredag <span class="today-tag" style="display:none">Idag</span></span><span class="h-time">10:00 – 19:00</span></li>
+        <li class="hours-row" id="hr-sat"><span class="h-day">Lördag <span class="today-tag" style="display:none">Idag</span></span><span class="h-time">10:00 – 17:00</span></li>
+        <li class="hours-row" id="hr-sun"><span class="h-day">Söndag <span class="today-tag" style="display:none">Idag</span></span><span class="h-time closed">Stängt</span></li>
       </ul>
     </div>
-    <div class="map-box">
+    <div class="map-wrap reveal" data-delay="2">
       <iframe
         title="Mr D Hair karta"
         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2039.9!2d18.2316!3d59.2214!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x465f77e2a9e8b7c3%3A0x1!2sPluggv%C3%A4gen+21b%2C+135+46+Tyres%C3%B6!5e0!3m2!1ssv!2sse!4v1700000000000"
-        loading="lazy"
-        allowfullscreen
-        referrerpolicy="no-referrer-when-downgrade">
+        loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade">
       </iframe>
-      <div class="map-info">
+      <div class="map-footer">
         <p><strong>Mr D Hair</strong><br />Pluggvägen 21b, 135 46 Tyresö</p>
+        <a class="map-dir" href="https://www.google.com/maps/dir/?api=1&destination=Pluggv%C3%A4gen+21b+Tyres%C3%B6" target="_blank" rel="noopener">Vägbeskrivning →</a>
       </div>
     </div>
   </div>
@@ -794,150 +1086,303 @@
 
 <!-- ABOUT -->
 <section id="about">
-  <div class="about-layout">
-    <div class="about-img reveal">
-      <img
-        src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=700&q=80"
-        alt="Barbershop interiör"
-        loading="lazy"
-      />
-      <div class="about-img-badge">
-        <span class="big">5.0</span>
-        <span class="small">Stjärnor</span>
+  <div class="about-wrap">
+    <div class="about-photo reveal">
+      <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=700&q=80" alt="Barbershop interiör" loading="lazy" />
+      <div class="about-photo-badge">
+        <span class="n">5.0</span>
+        <span class="l">Stjärnor</span>
       </div>
     </div>
-    <div class="about-text reveal">
-      <p class="section-label">Om oss</p>
-      <h2 class="section-title" style="text-align:left">Din lokala <em>barbershop</em></h2>
-      <div class="section-divider" style="margin-left:0"></div>
-      <p class="lead">Hantverksskicklighet möter passion för hårstyling.</p>
-      <p>
-        Välkommen till Mr D Hair i Tyresö – en barbershop och frisörssalong
-        som sätter kvalitet och personlig service i centrum.
-        Vi tar hand om allt från klassiska herrklippningar och barnklippningar
-        till avancerad hårfärgning och balayage.
-      </p>
-      <p>
-        Med över 3 700 femstjärniga recensioner är vi stolta
-        över att vara en av Tyresös mest uppskattade salunger.
-        Boka enkelt online eller ring oss direkt.
-      </p>
+    <div class="about-body reveal" data-delay="2">
+      <p class="eyebrow">Om oss</p>
+      <h2>Din lokala <em>barbershop</em></h2>
+      <div class="about-divider"></div>
+      <p class="about-lead">Hantverksskicklighet möter passion för hårstyling.</p>
+      <p>Välkommen till Mr D Hair i Tyresö – en barbershop och frisörssalong som sätter kvalitet och personlig service i centrum. Vi tar hand om allt från klassiska herrklippningar till avancerad hårfärgning och balayage.</p>
+      <p>Med över 3 700 femstjärniga recensioner och ett team på fem dedikerade stylister är vi stolta över att vara en av Tyresös mest uppskattade salonger.</p>
+      <ul class="about-features">
+        <li>Herrklippning &amp; skäggtrimning</li>
+        <li>Lyx barbershop-paket</li>
+        <li>Damklippning &amp; styling</li>
+        <li>Hårfärgning &amp; balayage</li>
+        <li>Barnklippning</li>
+        <li>Bryn &amp; fransbehandling</li>
+      </ul>
     </div>
   </div>
+</section>
 
-  <!-- Team cards -->
-  <div style="max-width:1000px;margin:4rem auto 0">
-    <p class="section-label" style="text-align:left;margin-bottom:1.2rem">Vårt team</p>
-    <div class="team-grid reveal">
-      <div class="team-card">
-        <div class="team-avatar">💈</div>
-        <div class="team-name">Dana</div>
-        <div class="team-role">Frisör / Barberare</div>
-        <div class="team-stars">★★★★★</div>
-        <div class="team-reviews">5.0 · 1 716 rec.</div>
-      </div>
-      <div class="team-card">
-        <div class="team-avatar">✂️</div>
-        <div class="team-name">Basel</div>
-        <div class="team-role">Frisör / Barberare</div>
-        <div class="team-stars">★★★★★</div>
-        <div class="team-reviews">4.9 · 867 rec.</div>
-      </div>
-      <div class="team-card">
-        <div class="team-avatar">💈</div>
-        <div class="team-name">Kusai</div>
-        <div class="team-role">Frisör / Barberare</div>
-        <div class="team-stars">★★★★★</div>
-        <div class="team-reviews">4.9 · 472 rec.</div>
-      </div>
-      <div class="team-card">
-        <div class="team-avatar">✂️</div>
-        <div class="team-name">Hasse</div>
-        <div class="team-role">Frisör / Barberare</div>
-        <div class="team-stars">★★★★★</div>
-        <div class="team-reviews">4.9 · 360 rec.</div>
-      </div>
-      <div class="team-card">
-        <div class="team-avatar">🎨</div>
-        <div class="team-name">Katerina</div>
-        <div class="team-role">Färg Specialist</div>
-        <div class="team-stars">★★★★★</div>
-        <div class="team-reviews">4.9 · 299 rec.</div>
+<!-- TEAM -->
+<section id="team">
+  <div class="sh reveal">
+    <p class="sh-eyebrow">Möt oss</p>
+    <h2 class="sh-title">Vårt <em>team</em></h2>
+    <div class="sh-line"></div>
+  </div>
+  <div class="team-grid">
+    <div class="team-card reveal" data-delay="1">
+      <div class="t-avatar">💈</div>
+      <div class="t-name">Dana</div>
+      <div class="t-role">Frisör / Barberare</div>
+      <div class="t-stars">★★★★★</div>
+      <div class="t-count">5.0 · 1 716 recensioner</div>
+    </div>
+    <div class="team-card reveal" data-delay="2">
+      <div class="t-avatar">✂️</div>
+      <div class="t-name">Basel</div>
+      <div class="t-role">Frisör / Barberare</div>
+      <div class="t-stars">★★★★★</div>
+      <div class="t-count">4.9 · 867 recensioner</div>
+    </div>
+    <div class="team-card reveal" data-delay="3">
+      <div class="t-avatar">💈</div>
+      <div class="t-name">Kusai</div>
+      <div class="t-role">Frisör / Barberare</div>
+      <div class="t-stars">★★★★★</div>
+      <div class="t-count">4.9 · 472 recensioner</div>
+    </div>
+    <div class="team-card reveal" data-delay="4">
+      <div class="t-avatar">✂️</div>
+      <div class="t-name">Hasse</div>
+      <div class="t-role">Frisör / Barberare</div>
+      <div class="t-stars">★★★★★</div>
+      <div class="t-count">4.9 · 360 recensioner</div>
+    </div>
+    <div class="team-card reveal" data-delay="5">
+      <div class="t-avatar">🎨</div>
+      <div class="t-name">Katerina</div>
+      <div class="t-role">Färg Specialist</div>
+      <div class="t-stars">★★★★★</div>
+      <div class="t-count">4.9 · 299 recensioner</div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="sh reveal">
+    <p class="sh-eyebrow">Vad kunderna säger</p>
+    <h2 class="sh-title">5.0★ på <em>Bokadirekt</em></h2>
+    <div class="sh-line"></div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card reveal" data-delay="1">
+      <div class="rv-stars">★★★★★</div>
+      <p class="rv-text">Alltid nöjd när jag går hit. Dana är en riktig professionell – lyssnar på vad man vill ha och levererar varje gång. Bästa barbershopen i Tyresö utan tvekan.</p>
+      <div class="rv-author">
+        <div class="rv-initials">MK</div>
+        <div><div class="rv-name">Marcus K.</div><div class="rv-via">via Bokadirekt</div></div>
       </div>
     </div>
+    <div class="review-card reveal" data-delay="2">
+      <div class="rv-stars">★★★★★</div>
+      <p class="rv-text">Katerina är fantastisk med hårfärg! Fick precis det resultat jag ville ha. Salongen är fräsch och personalen är super trevlig. Rekommenderar starkt!</p>
+      <div class="rv-author">
+        <div class="rv-initials">SA</div>
+        <div><div class="rv-name">Sofia A.</div><div class="rv-via">via Bokadirekt</div></div>
+      </div>
+    </div>
+    <div class="review-card reveal" data-delay="3">
+      <div class="rv-stars">★★★★★</div>
+      <p class="rv-text">Tog med min son hit för första gången. Basel var jättebra med barn – tålmodig och kunnig. Vi kommer definitivt tillbaka. Klippningen satt perfekt!</p>
+      <div class="rv-author">
+        <div class="rv-initials">JL</div>
+        <div><div class="rv-name">Johan L.</div><div class="rv-via">via Bokadirekt</div></div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:2.5rem" class="reveal">
+    <a class="btn-outline" href="https://www.bokadirekt.se/places/dhair-tyreso-39563" target="_blank" rel="noopener">Läs fler recensioner →</a>
   </div>
 </section>
 
 <!-- CONTACT -->
 <section id="contact">
-  <div class="reveal">
-    <p class="section-label">Kom i kontakt</p>
-    <h2 class="section-title">Hitta <em>oss</em></h2>
-    <div class="section-divider"></div>
+  <div class="sh reveal">
+    <p class="sh-eyebrow">Kom i kontakt</p>
+    <h2 class="sh-title">Hitta <em>oss</em></h2>
+    <div class="sh-line"></div>
   </div>
-  <div class="contact-cards reveal">
-    <div class="contact-card">
+  <div class="contact-grid reveal">
+    <div class="c-card">
       <span class="c-icon">📍</span>
       <div class="c-label">Adress</div>
       <div class="c-val">Pluggvägen 21b<br />135 46 Tyresö</div>
     </div>
-    <div class="contact-card">
+    <div class="c-card">
       <span class="c-icon">📞</span>
       <div class="c-label">Telefon</div>
       <div class="c-val"><a href="tel:+46722285868">072-228 58 68</a></div>
     </div>
-    <div class="contact-card">
+    <div class="c-card">
       <span class="c-icon">✉️</span>
       <div class="c-label">E-post</div>
       <div class="c-val"><a href="mailto:danbah87@gmail.com">danbah87@gmail.com</a></div>
     </div>
-    <div class="contact-card">
+    <div class="c-card">
       <span class="c-icon">🗓️</span>
       <div class="c-label">Bokning</div>
-      <div class="c-val"><a href="https://www.bokadirekt.se/places/dhair-tyreso-39563" target="_blank" rel="noopener">Boka online</a></div>
+      <div class="c-val"><a href="https://www.bokadirekt.se/places/dhair-tyreso-39563" target="_blank" rel="noopener">Bokadirekt.se</a></div>
     </div>
   </div>
-  <div class="book-cta reveal">
-    <p>Redo för ett nytt <em>look?</em></p>
+  <div class="cta-banner reveal" style="margin-top:2rem">
+    <h3>Redo för ett nytt <em>look?</em></h3>
+    <p>Boka enkelt online – välj stylist, tid och tjänst på Bokadirekt.</p>
     <a class="btn-primary" href="https://www.bokadirekt.se/places/dhair-tyreso-39563" target="_blank" rel="noopener">Boka din tid</a>
   </div>
 </section>
 
 <!-- FOOTER -->
 <footer>
-  <div class="footer-logo">Mr D Hair</div>
-  <p>&copy; 2026 Mr D Hair, Tyresö</p>
-  <div class="footer-links">
-    <a href="#services">Priser</a>
-    <a href="#hours">Öppettider</a>
-    <a href="#contact">Kontakt</a>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="fl">Mr D Hair</div>
+      <p>Barbershop &amp; frisörssalong i Tyresö. Professionell styling för hela familjen sedan dag ett.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigering</h4>
+      <ul>
+        <li><a href="#services">Priser</a></li>
+        <li><a href="#hours">Öppettider</a></li>
+        <li><a href="#about">Om oss</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#reviews">Recensioner</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Kontakt</h4>
+      <ul>
+        <li><a href="tel:+46722285868">072-228 58 68</a></li>
+        <li><a href="mailto:danbah87@gmail.com">danbah87@gmail.com</a></li>
+        <li><a href="https://www.bokadirekt.se/places/dhair-tyreso-39563" target="_blank" rel="noopener">Boka online</a></li>
+        <li><a href="https://www.google.com/maps/dir/?api=1&destination=Pluggv%C3%A4gen+21b+Tyres%C3%B6" target="_blank" rel="noopener">Vägbeskrivning</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Mr D Hair, Tyresö. Alla rättigheter förbehållna.</p>
+    <div class="bokadirekt-badge">
+      Bokning via <span>&nbsp;Bokadirekt ★ 5.0</span>
+    </div>
   </div>
 </footer>
 
-<script>
-  // Nav scroll effect
-  const navbar = document.getElementById('navbar');
-  window.addEventListener('scroll', () => {
-    navbar.classList.toggle('scrolled', window.scrollY > 40);
-  }, { passive: true });
+<!-- FLOATING CTA (mobile) -->
+<a class="float-book" href="https://www.bokadirekt.se/places/dhair-tyreso-39563" target="_blank" rel="noopener">Boka tid</a>
 
-  // Hero parallax
+<script>
+  /* ── Nav ── */
+  const navbar = document.getElementById('navbar');
+  const topbar = document.getElementById('topbar');
+  let tbH = topbar.offsetHeight;
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive:true });
+
+  /* ── Hamburger ── */
+  const ham = document.getElementById('hamburger');
+  const mob = document.getElementById('mobileMenu');
+  ham.addEventListener('click', () => {
+    ham.classList.toggle('open');
+    mob.classList.toggle('open');
+    document.body.style.overflow = mob.classList.contains('open') ? 'hidden' : '';
+  });
+  mob.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    ham.classList.remove('open');
+    mob.classList.remove('open');
+    document.body.style.overflow = '';
+  }));
+
+  /* ── Hero parallax ── */
   const heroBg = document.getElementById('heroBg');
   window.addEventListener('load', () => heroBg.classList.add('loaded'));
   window.addEventListener('scroll', () => {
-    heroBg.style.transform = `scale(1.06) translateY(${window.scrollY * 0.18}px)`;
-  }, { passive: true });
+    if (window.scrollY < window.innerHeight)
+      heroBg.style.transform = `scale(1.06) translateY(${window.scrollY * 0.15}px)`;
+  }, { passive:true });
 
-  // Scroll reveal
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  /* ── Open / closed status ── */
+  function calcStatus() {
+    const now = new Date();
+    const day = now.getDay(); // 0=Sun
+    const h = now.getHours() + now.getMinutes() / 60;
+    let isOpen = false;
+    if (day >= 1 && day <= 5 && h >= 10 && h < 19) isOpen = true;
+    if (day === 6 && h >= 10 && h < 17) isOpen = true;
+    const el = document.getElementById('openStatus');
+    const bar = document.getElementById('openBar');
+    const barTxt = document.getElementById('openBarText');
+    if (isOpen) {
+      el.textContent = 'Öppet nu';
+      el.className = 'hero-open-status open';
+      bar.className = 'open-status-bar open';
+      barTxt.textContent = 'Öppet just nu';
+    } else {
+      el.textContent = 'Stängt just nu';
+      el.className = 'hero-open-status closed';
+      bar.className = 'open-status-bar closed';
+      barTxt.textContent = 'Stängt just nu';
+    }
+  }
+  calcStatus();
 
-  // Today badge
-  const days = ['sun','mon','tue','wed','thu','fri','sat'];
-  const badge = document.getElementById('badge-' + days[new Date().getDay()]);
-  if (badge) badge.style.display = 'inline';
+  /* ── Today highlight ── */
+  const dayIds = ['hr-sun','hr-mon','hr-tue','hr-wed','hr-thu','hr-fri','hr-sat'];
+  const todayRow = document.getElementById(dayIds[new Date().getDay()]);
+  if (todayRow) {
+    todayRow.classList.add('today');
+    const tag = todayRow.querySelector('.today-tag');
+    if (tag) tag.style.display = 'inline';
+  }
+
+  /* ── Scroll reveal ── */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('up'); io.unobserve(e.target); } });
+  }, { threshold:0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* ── Animated counters ── */
+  const counters = document.querySelectorAll('.stat-num[data-count]');
+  const cio = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      const target = parseFloat(el.dataset.count);
+      const suffix = el.dataset.suffix || '';
+      const isFloat = target % 1 !== 0;
+      const dur = 1400;
+      const start = performance.now();
+      function tick(now) {
+        const t = Math.min((now - start) / dur, 1);
+        const ease = 1 - Math.pow(1 - t, 3);
+        const val = target * ease;
+        el.textContent = (isFloat ? val.toFixed(1) : Math.round(val).toLocaleString('sv')) + suffix;
+        if (t < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+      cio.unobserve(el);
+    });
+  }, { threshold:0.5 });
+  counters.forEach(c => cio.observe(c));
+
+  /* ── Service tabs ── */
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      // re-trigger reveals inside new panel
+      document.querySelectorAll('#tab-' + btn.dataset.tab + ' .reveal').forEach(el => {
+        el.classList.remove('up');
+        requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('up')));
+      });
+    });
+  });
+
+  // trigger hero stat counter early
+  document.querySelectorAll('.stat-num[data-count]').forEach(el => cio.observe(el));
 </script>
 
 </body>
