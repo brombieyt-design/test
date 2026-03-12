@@ -4,311 +4,800 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mr D Hair – Barbershop i Tyresö</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      font-family: 'Georgia', serif;
-      background: #0f0f0f;
-      color: #f0e6d3;
+    :root {
+      --gold: #c9a227;
+      --gold-light: #e0b830;
+      --gold-dim: rgba(201,162,39,0.15);
+      --bg: #0a0a0a;
+      --bg2: #111111;
+      --bg3: #181818;
+      --border: #222;
+      --text: #f0e6d3;
+      --muted: #8a7a66;
     }
 
-    /* NAV */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
     nav {
       position: fixed;
       top: 0; width: 100%;
-      background: rgba(15,15,15,0.95);
-      border-bottom: 1px solid #8b6914;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 1rem 2rem;
-      z-index: 100;
+      padding: 1.2rem 3rem;
+      z-index: 200;
+      transition: background 0.4s, backdrop-filter 0.4s, border-color 0.4s;
+      border-bottom: 1px solid transparent;
     }
-    nav .logo {
-      font-size: 1.5rem;
-      font-weight: bold;
-      color: #c9a227;
-      letter-spacing: 2px;
+    nav.scrolled {
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(12px);
+      border-color: var(--border);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: 3px;
       text-transform: uppercase;
+      text-decoration: none;
     }
+    .nav-logo span { color: var(--text); }
     nav ul {
       list-style: none;
       display: flex;
-      gap: 2rem;
+      gap: 2.5rem;
+      align-items: center;
     }
     nav a {
-      color: #f0e6d3;
+      color: #bbb;
       text-decoration: none;
-      font-size: 0.9rem;
-      letter-spacing: 1px;
+      font-size: 0.78rem;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
+      font-weight: 500;
       transition: color 0.2s;
     }
-    nav a:hover { color: #c9a227; }
+    nav a:hover { color: var(--gold); }
+    .nav-book {
+      background: var(--gold) !important;
+      color: #000 !important;
+      padding: 0.5rem 1.2rem;
+      font-weight: 600 !important;
+      transition: background 0.2s !important;
+    }
+    .nav-book:hover { background: var(--gold-light) !important; color: #000 !important; }
 
-    /* HERO */
+    /* ── HERO ── */
     .hero {
+      position: relative;
       min-height: 100vh;
-      background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
-        url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1400&q=80') center/cover no-repeat;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1600&q=85') center/cover no-repeat;
+      transform: scale(1.06);
+      transition: transform 8s ease-out;
+    }
+    .hero-bg.loaded { transform: scale(1); }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.55) 60%, rgba(0,0,0,0.82) 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
       padding: 2rem;
+      opacity: 0;
+      transform: translateY(24px);
+      animation: fadeUp 1s 0.3s forwards;
+    }
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+      font-weight: 500;
     }
     .hero h1 {
-      font-size: clamp(3rem, 8vw, 6rem);
-      color: #c9a227;
-      letter-spacing: 6px;
-      text-transform: uppercase;
-      margin-bottom: 0.5rem;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 10vw, 7.5rem);
+      font-weight: 900;
+      line-height: 0.95;
+      color: #fff;
+      letter-spacing: -1px;
+      margin-bottom: 0.4rem;
     }
-    .hero p {
-      font-size: 1.2rem;
-      color: #d4c4a8;
-      letter-spacing: 3px;
-      margin-bottom: 2rem;
-      text-transform: uppercase;
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold);
     }
-    .btn {
+    .hero-sub {
+      font-size: 0.85rem;
+      color: #aaa;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin: 1.4rem 0 2.2rem;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
       display: inline-block;
-      padding: 0.85rem 2.2rem;
-      background: #c9a227;
-      color: #0f0f0f;
-      font-weight: bold;
+      padding: 0.9rem 2.4rem;
+      background: var(--gold);
+      color: #000;
+      font-weight: 700;
       text-decoration: none;
       letter-spacing: 2px;
       text-transform: uppercase;
-      font-size: 0.9rem;
-      border: none;
-      cursor: pointer;
-      transition: background 0.2s, transform 0.1s;
+      font-size: 0.8rem;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 24px rgba(201,162,39,0.35);
     }
-    .btn:hover { background: #e0b830; transform: translateY(-1px); }
-
-    /* SECTIONS */
-    section { padding: 5rem 2rem; }
-    .section-title {
-      text-align: center;
-      font-size: 2rem;
-      color: #c9a227;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      margin-bottom: 3rem;
-      position: relative;
-    }
-    .section-title::after {
-      content: '';
-      display: block;
-      width: 60px;
-      height: 2px;
-      background: #c9a227;
-      margin: 0.75rem auto 0;
-    }
-
-    /* SERVICES */
-    #services { background: #161616; }
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1.5rem;
-      max-width: 900px;
-      margin: 0 auto;
-    }
-    .service-card {
-      background: #1e1e1e;
-      border: 1px solid #2a2a2a;
-      border-top: 3px solid #c9a227;
-      padding: 1.75rem 1.5rem;
-      text-align: center;
-      transition: transform 0.2s;
-    }
-    .service-card:hover { transform: translateY(-4px); }
-    .service-card .icon { font-size: 2rem; margin-bottom: 0.75rem; }
-    .service-card h3 { font-size: 1rem; color: #c9a227; margin-bottom: 0.5rem; letter-spacing: 1px; }
-    .service-card .price { font-size: 1.4rem; font-weight: bold; }
-    .service-card .desc { font-size: 0.8rem; color: #9e8c72; margin-top: 0.4rem; }
-
-    /* HOURS */
-    #hours { background: #0f0f0f; }
-    .hours-table {
-      max-width: 420px;
-      margin: 0 auto;
-      border-collapse: collapse;
-      width: 100%;
-    }
-    .hours-table td {
-      padding: 0.65rem 1rem;
-      border-bottom: 1px solid #1e1e1e;
-    }
-    .hours-table td:last-child { text-align: right; color: #c9a227; }
-
-    /* ABOUT */
-    #about { background: #161616; text-align: center; }
-    #about p {
-      max-width: 600px;
-      margin: 0 auto;
-      line-height: 1.9;
-      color: #c4b49a;
-      font-size: 1.05rem;
-    }
-
-    /* CONTACT */
-    #contact { background: #0f0f0f; }
-    .contact-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 2rem;
-      max-width: 700px;
-      margin: 0 auto;
-      text-align: center;
-    }
-    .contact-item .label {
-      font-size: 0.75rem;
-      color: #c9a227;
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(201,162,39,0.45); }
+    .btn-outline {
+      display: inline-block;
+      padding: 0.9rem 2.4rem;
+      border: 1px solid rgba(255,255,255,0.35);
+      color: #fff;
+      font-weight: 500;
+      text-decoration: none;
       letter-spacing: 2px;
       text-transform: uppercase;
-      margin-bottom: 0.5rem;
+      font-size: 0.8rem;
+      transition: border-color 0.2s, color 0.2s;
     }
-    .contact-item a { color: #f0e6d3; text-decoration: none; }
-    .contact-item a:hover { color: #c9a227; }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
 
-    /* FOOTER */
-    footer {
-      background: #0a0a0a;
-      border-top: 1px solid #1e1e1e;
-      text-align: center;
-      padding: 1.5rem;
-      color: #555;
-      font-size: 0.85rem;
-    }
-
-    /* RATING BADGE */
-    .rating {
+    /* rating pill */
+    .rating-pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      background: rgba(201,162,39,0.15);
-      border: 1px solid #c9a227;
-      padding: 0.4rem 1rem;
-      font-size: 0.85rem;
-      letter-spacing: 1px;
+      gap: 0.5rem;
+      background: rgba(0,0,0,0.5);
+      border: 1px solid rgba(201,162,39,0.5);
+      padding: 0.45rem 1rem;
+      border-radius: 2rem;
+      font-size: 0.8rem;
       margin-bottom: 2rem;
+      backdrop-filter: blur(6px);
     }
-    .stars { color: #c9a227; }
+    .stars { color: var(--gold); letter-spacing: 1px; }
 
-    @media (max-width: 600px) {
+    /* scroll indicator */
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+      z-index: 2;
+    }
+    .scroll-hint svg { width: 18px; opacity: 0.5; }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      background: var(--gold);
+      padding: 1.2rem 2rem;
+      display: flex;
+      justify-content: center;
+      gap: 4rem;
+      flex-wrap: wrap;
+    }
+    .stat {
+      text-align: center;
+      color: #000;
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 600;
+      opacity: 0.7;
+      margin-top: 0.2rem;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 2rem; }
+    .section-label {
+      font-size: 0.65rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      text-align: center;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: #fff;
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+    }
+    .section-title em { color: var(--gold); font-style: italic; }
+    .section-divider {
+      width: 50px;
+      height: 2px;
+      background: var(--gold);
+      margin: 0 auto 3.5rem;
+    }
+
+    /* ── SERVICES ── */
+    #services { background: var(--bg2); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1px;
+      max-width: 1000px;
+      margin: 0 auto;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+    .service-card {
+      background: var(--bg3);
+      padding: 2.2rem 1.8rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.25s;
+      cursor: default;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+    .service-card:hover { background: #1f1f1f; }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      display: block;
+      filter: grayscale(0.3);
+    }
+    .service-name {
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #aaa;
+      font-weight: 500;
+      margin-bottom: 0.6rem;
+    }
+    .service-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .service-note {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 0.35rem;
+    }
+
+    /* ── HOURS + MAP ── */
+    #hours { background: var(--bg); }
+    .hours-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      max-width: 860px;
+      margin: 0 auto;
+      align-items: start;
+    }
+    .hours-list { list-style: none; }
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .hours-list li:last-child { border-bottom: none; }
+    .day { color: #aaa; font-weight: 400; }
+    .time { color: var(--gold); font-weight: 600; letter-spacing: 1px; }
+    .time.closed { color: var(--muted); font-style: italic; }
+    .today-badge {
+      font-size: 0.6rem;
+      background: var(--gold);
+      color: #000;
+      padding: 0.15rem 0.45rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-left: 0.5rem;
+      vertical-align: middle;
+    }
+    .map-box {
+      border: 1px solid var(--border);
+      overflow: hidden;
+      background: var(--bg3);
+    }
+    .map-box iframe {
+      width: 100%;
+      height: 260px;
+      border: none;
+      display: block;
+      filter: grayscale(0.8) contrast(1.1);
+      transition: filter 0.3s;
+    }
+    .map-box:hover iframe { filter: grayscale(0.3) contrast(1.05); }
+    .map-info {
+      padding: 1.2rem 1.4rem;
+      border-top: 1px solid var(--border);
+    }
+    .map-info p { font-size: 0.85rem; color: #aaa; }
+    .map-info strong { color: var(--text); font-weight: 500; }
+
+    /* ── ABOUT / TEAM ── */
+    #about { background: var(--bg2); }
+    .about-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+      align-items: center;
+    }
+    .about-img {
+      position: relative;
+    }
+    .about-img img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(0.25);
+    }
+    .about-img-badge {
+      position: absolute;
+      bottom: -1rem;
+      right: -1rem;
+      background: var(--gold);
+      color: #000;
+      padding: 1rem 1.2rem;
+      text-align: center;
+      font-weight: 700;
+    }
+    .about-img-badge .big { font-family: 'Playfair Display', serif; font-size: 2rem; display: block; line-height: 1; }
+    .about-img-badge .small { font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase; }
+    .about-text .lead {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: #fff;
+      line-height: 1.5;
+      margin-bottom: 1.2rem;
+    }
+    .about-text p {
+      color: #888;
+      font-size: 0.9rem;
+      line-height: 1.9;
+      margin-bottom: 1.2rem;
+    }
+    .team-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+    }
+    .team-tag {
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.85rem;
+      font-size: 0.75rem;
+      color: #aaa;
+      letter-spacing: 1px;
+    }
+    .team-tag:first-child { border-color: var(--gold); color: var(--gold); }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--bg); }
+    .contact-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1px;
+      max-width: 760px;
+      margin: 0 auto 3rem;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+    .contact-card {
+      background: var(--bg3);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: background 0.2s;
+    }
+    .contact-card:hover { background: var(--bg2); }
+    .contact-card .c-icon {
+      font-size: 1.6rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .contact-card .c-label {
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+    .contact-card .c-val { color: #ccc; font-size: 0.9rem; }
+    .contact-card a { color: #ccc; text-decoration: none; transition: color 0.2s; }
+    .contact-card a:hover { color: var(--gold); }
+    .book-cta {
+      text-align: center;
+      padding: 3rem 2rem;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .book-cta p {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: #fff;
+      margin-bottom: 1.4rem;
+    }
+    .book-cta p em { color: var(--gold); font-style: italic; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #060606;
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--gold);
+      letter-spacing: 3px;
+      font-weight: 900;
+    }
+    footer p { font-size: 0.75rem; color: var(--muted); }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { color: var(--muted); text-decoration: none; font-size: 0.75rem; letter-spacing: 1px; text-transform: uppercase; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
       nav ul { display: none; }
+      .hours-layout, .about-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-img { display: none; }
+      .stats-bar { gap: 2rem; }
+      footer { flex-direction: column; text-align: center; }
     }
   </style>
 </head>
 <body>
 
 <!-- NAV -->
-<nav>
-  <div class="logo">Mr D Hair</div>
+<nav id="navbar">
+  <a class="nav-logo" href="#">Mr <em style="color:var(--gold);font-style:italic">D</em> Hair</a>
   <ul>
     <li><a href="#services">Priser</a></li>
     <li><a href="#hours">Öppettider</a></li>
+    <li><a href="#about">Om oss</a></li>
     <li><a href="#contact">Kontakt</a></li>
+    <li><a class="nav-book" href="https://boka.timma.se/mutyresoab" target="_blank" rel="noopener">Boka tid</a></li>
   </ul>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
-  <h1>Mr D Hair</h1>
-  <p>Barbershop &amp; Herrfrisör · Tyresö</p>
-  <div class="rating">
-    <span class="stars">★★★★★</span> 5.0 · 3 714 recensioner
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Barbershop &amp; Frisör · Tyresö</p>
+    <h1>Mr <em>D</em> Hair</h1>
+    <p class="hero-sub">Pluggvägen 21b · 135 46 Tyresö</p>
+    <div class="rating-pill">
+      <span class="stars">★★★★★</span>
+      <span>5.0 &nbsp;·&nbsp; 3 714 recensioner</span>
+    </div>
+    <div class="hero-actions">
+      <a class="btn-primary" href="https://boka.timma.se/mutyresoab" target="_blank" rel="noopener">Boka tid nu</a>
+      <a class="btn-outline" href="#services">Se priser</a>
+    </div>
   </div>
-  <a class="btn" href="https://boka.timma.se/mutyresoab" target="_blank" rel="noopener">Boka tid</a>
+  <div class="scroll-hint">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    Scrolla
+  </div>
 </section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-num">5.0★</div>
+    <div class="stat-label">Betyg</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">3 714</div>
+    <div class="stat-label">Recensioner</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">5</div>
+    <div class="stat-label">Stylister</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">Mån–Lör</div>
+    <div class="stat-label">Öppet</div>
+  </div>
+</div>
 
 <!-- SERVICES -->
 <section id="services">
-  <h2 class="section-title">Tjänster &amp; Priser</h2>
-  <div class="services-grid">
+  <div class="reveal">
+    <p class="section-label">Vad vi erbjuder</p>
+    <h2 class="section-title">Tjänster &amp; <em>Priser</em></h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="services-grid reveal">
     <div class="service-card">
-      <div class="icon">✂️</div>
-      <h3>Herrklippning</h3>
-      <div class="price">370 kr</div>
+      <span class="service-icon">✂️</span>
+      <div class="service-name">Herrklippning</div>
+      <div class="service-price">370 kr</div>
     </div>
     <div class="service-card">
-      <div class="icon">🧒</div>
-      <h3>Barnklippning</h3>
-      <div class="price">260–350 kr</div>
+      <span class="service-icon">🧒</span>
+      <div class="service-name">Barnklippning</div>
+      <div class="service-price">260–350 kr</div>
     </div>
     <div class="service-card">
-      <div class="icon">💇</div>
-      <h3>Damklippning</h3>
-      <div class="price">520 kr</div>
+      <span class="service-icon">💇</span>
+      <div class="service-name">Damklippning</div>
+      <div class="service-price">520 kr</div>
     </div>
     <div class="service-card">
-      <div class="icon">🎨</div>
-      <h3>Hårfärgning</h3>
-      <div class="price">från 890 kr</div>
-      <div class="desc">Retouche & nyansering</div>
+      <span class="service-icon">🎨</span>
+      <div class="service-name">Hårfärgning</div>
+      <div class="service-price">från 890 kr</div>
+      <div class="service-note">Retouche &amp; nyansering</div>
     </div>
     <div class="service-card">
-      <div class="icon">🌿</div>
-      <h3>Balayage</h3>
-      <div class="price">från 2 490 kr</div>
-      <div class="desc">Nya kunder</div>
+      <span class="service-icon">🌿</span>
+      <div class="service-name">Balayage</div>
+      <div class="service-price">från 2 490 kr</div>
+      <div class="service-note">Nya kunder</div>
     </div>
     <div class="service-card">
-      <div class="icon">👁️</div>
-      <h3>Bryntrådning</h3>
-      <div class="price">200–400 kr</div>
+      <span class="service-icon">👁️</span>
+      <div class="service-name">Bryntrådning</div>
+      <div class="service-price">200–400 kr</div>
     </div>
   </div>
 </section>
 
-<!-- HOURS -->
+<!-- HOURS + MAP -->
 <section id="hours">
-  <h2 class="section-title">Öppettider</h2>
-  <table class="hours-table">
-    <tr><td>Måndag – Fredag</td><td>10:00 – 19:00</td></tr>
-    <tr><td>Lördag</td><td>10:00 – 17:00</td></tr>
-    <tr><td>Söndag</td><td>Stängt</td></tr>
-  </table>
+  <div class="reveal">
+    <p class="section-label">När vi finns här</p>
+    <h2 class="section-title">Öppet&shy;<em>tider</em></h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="hours-layout reveal">
+    <div>
+      <ul class="hours-list">
+        <li>
+          <span class="day">Måndag <span class="today-badge" id="badge-mon" style="display:none">Idag</span></span>
+          <span class="time">10:00 – 19:00</span>
+        </li>
+        <li>
+          <span class="day">Tisdag <span class="today-badge" id="badge-tue" style="display:none">Idag</span></span>
+          <span class="time">10:00 – 19:00</span>
+        </li>
+        <li>
+          <span class="day">Onsdag <span class="today-badge" id="badge-wed" style="display:none">Idag</span></span>
+          <span class="time">10:00 – 19:00</span>
+        </li>
+        <li>
+          <span class="day">Torsdag <span class="today-badge" id="badge-thu" style="display:none">Idag</span></span>
+          <span class="time">10:00 – 19:00</span>
+        </li>
+        <li>
+          <span class="day">Fredag <span class="today-badge" id="badge-fri" style="display:none">Idag</span></span>
+          <span class="time">10:00 – 19:00</span>
+        </li>
+        <li>
+          <span class="day">Lördag <span class="today-badge" id="badge-sat" style="display:none">Idag</span></span>
+          <span class="time">10:00 – 17:00</span>
+        </li>
+        <li>
+          <span class="day">Söndag <span class="today-badge" id="badge-sun" style="display:none">Idag</span></span>
+          <span class="time closed">Stängt</span>
+        </li>
+      </ul>
+    </div>
+    <div class="map-box">
+      <iframe
+        title="Mr D Hair karta"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2039.9!2d18.2316!3d59.2214!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x465f77e2a9e8b7c3%3A0x1!2sPluggv%C3%A4gen+21b%2C+135+46+Tyres%C3%B6!5e0!3m2!1ssv!2sse!4v1700000000000"
+        loading="lazy"
+        allowfullscreen
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+      <div class="map-info">
+        <p><strong>Mr D Hair</strong><br />Pluggvägen 21b, 135 46 Tyresö</p>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- ABOUT -->
 <section id="about">
-  <h2 class="section-title">Om oss</h2>
-  <p>
-    Välkommen till Mr D Hair i Tyresö – din lokala barbershop och herrfrisör.
-    Vi erbjuder professionella klippningar, hårfärgning och styling i en avslappnad miljö.
-    Med över 3 700 nöjda kunder och ett betyg på 5.0 stjärnor är vi stolta över
-    att leverera hög kvalitet varje gång.
-  </p>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <h2 class="section-title">Hitta oss</h2>
-  <div class="contact-grid">
-    <div class="contact-item">
-      <div class="label">Adress</div>
-      <div>Pluggvägen 21b<br />135 46 Tyresö</div>
+  <div class="about-layout">
+    <div class="about-img reveal">
+      <img
+        src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=700&q=80"
+        alt="Barbershop interiör"
+        loading="lazy"
+      />
+      <div class="about-img-badge">
+        <span class="big">5.0</span>
+        <span class="small">Stjärnor</span>
+      </div>
     </div>
-    <div class="contact-item">
-      <div class="label">Telefon</div>
-      <a href="tel:+46722285868">072-228 58 68</a>
-    </div>
-    <div class="contact-item">
-      <div class="label">Bokning</div>
-      <a href="https://boka.timma.se/mutyresoab" target="_blank" rel="noopener">Boka online</a>
+    <div class="about-text reveal">
+      <p class="section-label">Om oss</p>
+      <h2 class="section-title" style="text-align:left">Din lokala <em>barbershop</em></h2>
+      <div class="section-divider" style="margin-left:0"></div>
+      <p class="lead">Hantverksskicklighet möter passion för hårstyling.</p>
+      <p>
+        Välkommen till Mr D Hair i Tyresö – en barbershop och frisörssalong
+        som sätter kvalitet och personlig service i centrum.
+        Vi tar hand om allt från klassiska herrklippningar och barnklippningar
+        till avancerad hårfärgning och balayage.
+      </p>
+      <p>
+        Med över 3 700 femstjärniga recensioner är vi stolta
+        över att vara en av Tyresös mest uppskattade salunger.
+        Boka enkelt online eller ring oss direkt.
+      </p>
+      <div class="team-row">
+        <div class="team-tag">Dana</div>
+        <div class="team-tag">Basel</div>
+        <div class="team-tag">Kusai</div>
+        <div class="team-tag">Hasse</div>
+        <div class="team-tag">Katerina</div>
+      </div>
     </div>
   </div>
 </section>
 
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal">
+    <p class="section-label">Kom i kontakt</p>
+    <h2 class="section-title">Hitta <em>oss</em></h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="contact-cards reveal">
+    <div class="contact-card">
+      <span class="c-icon">📍</span>
+      <div class="c-label">Adress</div>
+      <div class="c-val">Pluggvägen 21b<br />135 46 Tyresö</div>
+    </div>
+    <div class="contact-card">
+      <span class="c-icon">📞</span>
+      <div class="c-label">Telefon</div>
+      <div class="c-val"><a href="tel:+46722285868">072-228 58 68</a></div>
+    </div>
+    <div class="contact-card">
+      <span class="c-icon">🗓️</span>
+      <div class="c-label">Bokning</div>
+      <div class="c-val"><a href="https://boka.timma.se/mutyresoab" target="_blank" rel="noopener">Boka online</a></div>
+    </div>
+  </div>
+  <div class="book-cta reveal">
+    <p>Redo för ett nytt <em>look?</em></p>
+    <a class="btn-primary" href="https://boka.timma.se/mutyresoab" target="_blank" rel="noopener">Boka din tid</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
 <footer>
-  &copy; 2026 Mr D Hair, Tyresö. Alla rättigheter förbehållna.
+  <div class="footer-logo">Mr D Hair</div>
+  <p>&copy; 2026 Mr D Hair, Tyresö</p>
+  <div class="footer-links">
+    <a href="#services">Priser</a>
+    <a href="#hours">Öppettider</a>
+    <a href="#contact">Kontakt</a>
+  </div>
 </footer>
+
+<script>
+  // Nav scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  // Hero parallax
+  const heroBg = document.getElementById('heroBg');
+  window.addEventListener('load', () => heroBg.classList.add('loaded'));
+  window.addEventListener('scroll', () => {
+    heroBg.style.transform = `scale(1.06) translateY(${window.scrollY * 0.18}px)`;
+  }, { passive: true });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Today badge
+  const days = ['sun','mon','tue','wed','thu','fri','sat'];
+  const badge = document.getElementById('badge-' + days[new Date().getDay()]);
+  if (badge) badge.style.display = 'inline';
+</script>
 
 </body>
 </html>
